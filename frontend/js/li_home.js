@@ -160,14 +160,39 @@ function li_format_number(li_value) {
   return Number.isFinite(li_number) ? li_number.toLocaleString('zh-CN') : '--';
 }
 
+/**
+ * 统计数字缓动增长，提升首屏观感
+ */
+function li_count_up(li_el, li_target) {
+  if (!li_el) return;
+  const li_end = Number(li_target);
+  if (!Number.isFinite(li_end)) {
+    li_el.textContent = '--';
+    return;
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || li_end <= 0) {
+    li_el.textContent = li_format_number(li_end);
+    return;
+  }
+  const li_start = performance.now();
+  const li_duration = 900;
+  const li_tick = (li_now) => {
+    const li_progress = Math.min(1, (li_now - li_start) / li_duration);
+    const li_eased = 1 - Math.pow(1 - li_progress, 3);
+    li_el.textContent = li_format_number(Math.round(li_end * li_eased));
+    if (li_progress < 1) requestAnimationFrame(li_tick);
+  };
+  requestAnimationFrame(li_tick);
+}
+
 async function li_load_stats() {
   try {
     const li_data = await li_request('/stats');
     const li_stats = li_data.li_stats || {};
-    document.getElementById('li_stat_article').textContent = li_format_number(li_stats.li_article_count);
-    document.getElementById('li_stat_exercise').textContent = li_format_number(li_stats.li_exercise_count);
-    document.getElementById('li_stat_plan').textContent = li_format_number(li_stats.li_plan_count);
-    document.getElementById('li_stat_read').textContent = li_format_number(li_stats.li_read_total);
+    li_count_up(document.getElementById('li_stat_article'), li_stats.li_article_count);
+    li_count_up(document.getElementById('li_stat_exercise'), li_stats.li_exercise_count);
+    li_count_up(document.getElementById('li_stat_plan'), li_stats.li_plan_count);
+    li_count_up(document.getElementById('li_stat_read'), li_stats.li_read_total);
   } catch (li_err) {
     console.error('[li_home] 统计数据加载失败', li_err);
   }
