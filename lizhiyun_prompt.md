@@ -88,3 +88,133 @@
 **本次使用的大模型：** DeepSeek-V4.1-Flash
 
 ---
+
+## 2026-12-03 18:02 | 第 5 次开发指令
+
+**提示词全文：**
+
+实现管理后台全部 CRUD 接口与仪表盘统计接口。只新增/修改后端文件，不要改前端。新增 backend/models/li_admin_model.js（文章、动作、计划、用户 CRUD 与 li_admin_overview 统计）、backend/controllers/li_admin_controller.js（每实体 list/detail/create/update/delete 及 li_admin_stat_overview）、backend/routes/li_admin_router.js（全部路由挂 li_admin_required），并在 li_api_router.js 追加 /admin 路由；测试 401/403、各实体 CRUD 与统计接口后在 li_interface.md 追加接口文档。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:03 | 第 6 次开发指令
+
+**提示词全文：**
+
+完成项目的规划，项目是移动端，项目名称「健身科普网站的模仿与制作」，管理端首页地址加在「我的」页面中。按三级项目实验指导书产出 spec.md、tasks.md、checklist.md，覆盖移动端前台、登录注册、后台管理、仪表盘、LLM、算法与文档规范。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:04 | 第 7 次开发指令
+
+**提示词全文：**
+
+准备工程资料与依赖：backend/.env 追加 SILICONFLOW_API_KEY、SILICONFLOW_MODEL、SILICONFLOW_API_URL、JWT_SECRET；安装 bcryptjs 与 jsonwebtoken；下载 ECharts 5.5.1 到 frontend/js/vendor/echarts.min.js；输出移动端低保真原型到 docs/prototype；编写根目录 README.md。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:04 | 第 8 次开发指令
+
+**提示词全文：**
+
+扩展数据库：新建 li_user、li_favorite、li_llm_log 三张表，每张插入不少于 8 条真实业务测试数据，用户密码使用 bcrypt 哈希，测试账号密码统一为 lzy123456；把建表与插入 SQL 按执行顺序追加到 backend/li_database.md。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:05 | 第 9 次开发指令
+
+**提示词全文：**
+
+将全站改为移动端：重构 frontend/css/li_style.css，最大宽度 480px，固定底部 TabBar，单列卡片、横向 chips、表单、详情正文、骨架屏、Toast、底部抽屉、Canvas 动画；重写 frontend/js/li_common.js 公共函数与 frontend/js/li_api.js 的 token 携带和 401 拦截。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:05 | 第 10 次开发指令
+
+**提示词全文：**
+
+把首页、科普列表、文章详情、动作库、动作详情、训练计划 6 个页面重写为移动端：首页轮播与 Canvas 动效、分类与热门推荐、留言；列表分类 Tab、搜索历史、加载更多；详情 URL 传参、阅读进度、相关推荐、收藏；动作部位与难度筛选；计划手风琴展开与 AI 入口。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:06 | 第 11 次开发指令
+
+**提示词全文：**
+
+新增训练工具页 tools.html 与算法 li_algo.js：用 Mifflin-St Jeor 公式计算 BMR，按活动系数计算 TDEE，按减脂/维持/增肌给出摄入区间；实现基于规则的训练计划生成（天数决定分化、目标决定次数与休息、难度与器材筛选动作、结果可复现）；结果存 localStorage，并提供「让 AI 解释这份计划」入口。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:06 | 第 12 次开发指令
+
+**提示词全文：**
+
+新增移动端登录页、注册页与「我的」页面：登录含 Canvas 图形验证码，注册校验用户名唯一性、密码强度与确认密码，登录后保存 token；我的页面展示用户信息、收藏数、最近 TDEE/计划记录，并提供文章/动作收藏列表；**在「我的」页面加入管理后台入口，显示地址 http://localhost:9527/admin/index.html 并可新窗口打开**；未登录显示登录注册引导。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:07 | 第 13 次开发指令
+
+**提示词全文：**
+
+实现后台登录、公共布局与鉴权：admin/login.html 校验管理员角色，非管理员提示「该账号无管理员权限」；新增 li_admin_common.js 提供 guard、mount、logout、分页；新增 li_admin.css；后台页面未登录跳 login.html，接口 401/403 统一拦截。随后完成文章、动作、计划、用户四个实体的列表、搜索、分页、新增、编辑、删除页面与接口。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:07 | 第 14 次开发指令
+
+**提示词全文：**
+
+实现后台仪表盘：新增 admin/js/li_admin_dashboard.js，调用 /api/admin/stat/overview 填充统计卡，用本地 ECharts 绘制分类文章数、近 7 天新增用户与 AI 问答趋势、动作部位分布图；数据不得写死；用 ResizeObserver 与 window resize 调用 chart.resize()；展示最新文章与最新注册用户。图表和接口均需实际测试。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:08 | 第 15 次开发指令
+
+**提示词全文：**
+
+接入大模型：新增 backend/services/li_llm_service.js 调用硅基流动 OpenAI 兼容接口，密钥只读 .env；新增 li_llm_controller 与 POST /api/llm/ask，系统提示词限定为「一句话结论/关键点/注意事项」且不超过 200 字，注入当前页面上下文，问答写入 li_llm_log；新增 frontend/js/li_ai.js 底部抽屉组件，在文章详情、动作详情、训练工具中接入，前端不得出现密钥。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:08 | 第 16 次开发指令
+
+**提示词全文：**
+
+新增全局搜索页 search.html 与移动端关于页 about.html：搜索支持关键词高亮、文章/动作/计划分组、搜索历史；关于页展示网站价值、数据统计、FitQ&A 边界说明、留言板，并补充管理后台入口说明与地址。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---
+
+## 2026-12-03 18:09 | 第 17 次开发指令
+
+**提示词全文：**
+
+完成文档、测试与发布准备：追加接口文档与数据库文档，确保可按文档重建数据库且含请求/响应示例；补足至少 10 条提示词记录；按 checklist 逐项自查移动端页面、无 CDN、URL 传参、401 拦截、图表数据来源、密钥安全；清理无关文件与 node_modules，确认 .gitignore，并按功能拆分提交。
+
+**本次使用的大模型：** DeepSeek-V4.1-Flash
+
+---

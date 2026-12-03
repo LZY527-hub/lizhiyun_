@@ -5,3 +5,8 @@ npm-debug.log*
 *.log
 .DS_Store
 Thumbs.db
+.trae/
+.screenshots/
+.trae-html-share-packages/
+# 含 API Key 的个人记录，不提交
+其他信息.txt
