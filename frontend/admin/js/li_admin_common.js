@@ -102,11 +102,65 @@ function li_admin_logout() {
  * ============================================================ */
 
 /**
- * 删除等危险操作前的确认
- * @returns {boolean}
+ * 删除等危险操作前的确认（自定义弹窗，不调用浏览器原生 confirm）
+ * @param {string} li_message 提示文案
+ * @param {{title?:string, okText?:string}} li_options 可选配置
+ * @returns {Promise<boolean>}
  */
-function li_admin_confirm(li_message) {
-  return window.confirm(li_message || '确定执行该操作吗？');
+function li_admin_confirm(li_message, li_options = {}) {
+  return new Promise((li_resolve) => {
+    const li_prev = document.querySelector('.li_confirm_modal');
+    if (li_prev) li_prev.remove();
+
+    const li_title = li_options.title || '删除确认';
+    const li_ok_text = li_options.okText || '确定删除';
+    const li_mask = document.createElement('div');
+    li_mask.className = 'li_admin_modal li_confirm_modal';
+    li_mask.innerHTML = `
+      <div class="li_admin_modal_panel li_confirm_panel" role="dialog" aria-modal="true" aria-labelledby="li_confirm_title" aria-describedby="li_confirm_message">
+        <div class="li_admin_modal_head">
+          <h3 id="li_confirm_title">${li_escape_html(li_title)}</h3>
+          <button type="button" class="li_admin_modal_close li_confirm_close" aria-label="关闭">×</button>
+        </div>
+        <div class="li_admin_modal_body li_confirm_body">
+          <span class="li_confirm_icon" aria-hidden="true">!</span>
+          <p class="li_confirm_message" id="li_confirm_message">${li_escape_html(li_message || '确定执行该操作吗？')}</p>
+        </div>
+        <div class="li_admin_modal_foot">
+          <button type="button" class="li_admin_btn li_confirm_cancel">取消</button>
+          <button type="button" class="li_admin_btn li_confirm_danger">${li_escape_html(li_ok_text)}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(li_mask);
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => li_mask.classList.add('li_show'));
+
+    const li_close = (li_result) => {
+      li_mask.classList.remove('li_show');
+      document.removeEventListener('keydown', li_on_key);
+      document.body.style.overflow = '';
+      setTimeout(() => li_mask.remove(), 180);
+      li_resolve(Boolean(li_result));
+    };
+    const li_on_key = (li_event) => {
+      if (li_event.key === 'Escape') {
+        li_event.preventDefault();
+        li_close(false);
+      } else if (li_event.key === 'Enter') {
+        li_event.preventDefault();
+        li_close(true);
+      }
+    };
+
+    li_mask.querySelector('.li_confirm_cancel').addEventListener('click', () => li_close(false));
+    li_mask.querySelector('.li_confirm_close').addEventListener('click', () => li_close(false));
+    li_mask.querySelector('.li_confirm_danger').addEventListener('click', () => li_close(true));
+    li_mask.addEventListener('click', (li_event) => {
+      if (li_event.target === li_mask) li_close(false);
+    });
+    document.addEventListener('keydown', li_on_key);
+    setTimeout(() => li_mask.querySelector('.li_confirm_cancel').focus(), 60);
+  });
 }
 
 /**

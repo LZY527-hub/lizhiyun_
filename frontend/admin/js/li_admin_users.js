@@ -211,7 +211,7 @@ async function li_user_submit(li_event) {
  * 四、删除与事件绑定
  * ============================================================ */
 async function li_user_delete(li_id) {
-  if (!li_admin_confirm('确定删除这个用户吗？删除后不可恢复。')) return;
+  if (!(await li_admin_confirm('确定删除这个用户吗？删除后不可恢复。'))) return;
 
   try {
     await li_admin_request(`/users/${li_id}`, { method: 'DELETE' });

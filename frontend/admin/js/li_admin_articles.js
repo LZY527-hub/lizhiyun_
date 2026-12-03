@@ -242,7 +242,7 @@ async function li_article_submit(li_event) {
  * 五、删除与事件绑定
  * ============================================================ */
 async function li_article_delete(li_id) {
-  if (!li_admin_confirm('确定删除这篇文章吗？删除后不可恢复。')) return;
+  if (!(await li_admin_confirm('确定删除这篇文章吗？删除后不可恢复。'))) return;
 
   try {
     await li_admin_request(`/articles/${li_id}`, { method: 'DELETE' });
