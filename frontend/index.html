@@ -3,51 +3,175 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>力之云 · 健身运动科普</title>
-  <meta name="description" content="力之云是一个专注健身运动科普的网站，用通俗语言讲清力量训练、减脂、拉伸、营养与康复。">
+  <meta name="description" content="力之云是一个专注健身运动科普的移动网站，用通俗语言讲清力量训练、减脂、拉伸、营养与康复。">
   <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/li_style.css">
   <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    /* 首页专属样式（li_ 前缀，移动端优先） */
+    .li_home_hero .li_hero_inner {
+      padding-bottom: 18px;
+    }
+
+    .li_hero_canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .li_hero_search {
+      position: relative;
+      z-index: 1;
+      margin-top: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .li_quick_grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .li_quick_item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 6px;
+      border-radius: 16px;
+      border: 1px solid var(--li_line);
+      background: #ffffff;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .li_quick_item:active {
+      transform: scale(0.97);
+      border-color: var(--li_accent);
+    }
+
+    .li_quick_icon {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(168, 240, 74, 0.2);
+      color: #2f6b1c;
+      font-size: 18px;
+    }
+
+    .li_quick_label {
+      font-size: 12px;
+      line-height: 1.3;
+      color: var(--li_ink_soft);
+      text-align: center;
+    }
+
+    .li_home_cat_grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .li_home_cat {
+      position: relative;
+      display: block;
+      min-width: 0;
+      padding: 12px 14px 12px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--li_line);
+      background: #ffffff;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .li_home_cat::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      bottom: 12px;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--li_grad);
+    }
+
+    .li_home_cat:active {
+      transform: scale(0.98);
+      border-color: var(--li_accent);
+    }
+
+    .li_home_cat strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .li_home_cat small {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 3px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--li_muted);
+    }
+
+    .li_home_msg_title {
+      margin-bottom: 6px;
+    }
+
+    .li_home_msg_desc {
+      margin-bottom: 16px;
+    }
+  </style>
 </head>
-<body class="li_page">
+<body class="li_page" data-li-tab="home">
   <header class="li_header">
     <div class="li_wrap li_header_inner">
       <a class="li_brand" href="index.html">
         <img src="images/li_logo.svg" alt="力之云站标">
         <span>力之云<small>FITNESS SCIENCE</small></span>
       </a>
-      <button class="li_nav_toggle" type="button" aria-label="打开导航"><i></i></button>
-      <nav class="li_nav">
-        <a class="li_nav_link li_active" href="index.html">首页</a>
-        <a class="li_nav_link" href="knowledge.html">健身科普</a>
-        <a class="li_nav_link" href="exercises.html">动作库</a>
-        <a class="li_nav_link" href="plans.html">训练计划</a>
-        <a class="li_nav_link" href="about.html">关于我们</a>
-      </nav>
+      <div class="li_header_actions">
+        <a class="li_header_search" href="search.html" aria-label="搜索内容">
+          <i class="li_iconfont li_icon_search"></i>
+        </a>
+        <a class="li_header_search" href="profile.html" aria-label="我的">
+          <i class="li_iconfont li_icon_user"></i>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="li_hero">
+    <!-- 首屏 -->
+    <section class="li_hero li_home_hero">
+      <canvas class="li_hero_canvas" id="li_hero_canvas" aria-hidden="true"></canvas>
       <div class="li_wrap">
         <div class="li_hero_inner">
-          <div class="li_hero_text">
-            <span class="li_eyebrow">科学训练 · 长期主义</span>
-            <h1>把健身这件事<br><em>讲清楚</em>，练明白</h1>
-            <p class="li_hero_desc">不贩卖焦虑，也不承诺速成。用可验证的运动科学，帮你建立正确的动作模式、训练节奏与饮食观念。</p>
-            <div class="li_hero_actions">
-              <a class="li_btn" href="knowledge.html">开始阅读科普 <i class="li_iconfont li_icon_arrow_right"></i></a>
-              <a class="li_btn li_btn_ghost" href="exercises.html">浏览动作库</a>
-            </div>
-            <div class="li_hero_badges">
-              <span><i class="li_iconfont li_icon_info"></i>基于运动科学共识</span>
-              <span><i class="li_iconfont li_icon_clock"></i>内容持续更新</span>
-              <span><i class="li_iconfont li_icon_user"></i>面向普通训练者</span>
-            </div>
+          <span class="li_eyebrow">科学训练 · 长期主义</span>
+          <h1>把健身这件事<br><em>讲清楚</em>，练明白</h1>
+          <p class="li_hero_desc">不贩卖焦虑，也不承诺速成。用可验证的运动科学，帮你建立正确的动作模式、训练节奏与饮食观念。</p>
+          <form class="li_search li_hero_search" id="li_hero_search" role="search">
+            <input type="search" id="li_hero_keyword" placeholder="搜索动作或文章，如“深蹲”" aria-label="搜索动作或文章">
+            <button type="submit"><i class="li_iconfont li_icon_search"></i> 搜索</button>
+          </form>
+          <div class="li_hero_actions">
+            <a class="li_btn" href="knowledge.html">开始阅读 <i class="li_iconfont li_icon_arrow_right"></i></a>
+            <a class="li_btn li_btn_ghost" href="exercises.html">浏览动作</a>
           </div>
-          <div class="li_hero_art">
-            <img src="images/li_hero.svg" alt="运动轨迹插画">
+          <div class="li_hero_badges">
+            <span><i class="li_iconfont li_icon_info"></i>基于运动科学共识</span>
+            <span><i class="li_iconfont li_icon_clock"></i>内容持续更新</span>
+            <span><i class="li_iconfont li_icon_user"></i>面向普通训练者</span>
           </div>
         </div>
       </div>
@@ -59,16 +183,58 @@
       </div>
     </section>
 
+    <!-- 轮播推荐 -->
+    <section class="li_section">
+      <div class="li_wrap">
+        <div class="li_section_head">
+          <h2 class="li_section_title"><small>Editor's Picks</small>今日推荐</h2>
+          <a class="li_link_more" href="knowledge.html">更多内容</a>
+        </div>
+        <div class="li_carousel" id="li_carousel">
+          <div class="li_carousel_track" id="li_carousel_track"></div>
+          <div class="li_carousel_dots" id="li_carousel_dots" aria-label="推荐内容指示点"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 快捷入口 -->
+    <section class="li_section li_section_soft">
+      <div class="li_wrap">
+        <div class="li_section_head">
+          <h2 class="li_section_title"><small>Quick Access</small>快速开始</h2>
+        </div>
+        <div class="li_quick_grid">
+          <a class="li_quick_item" href="knowledge.html">
+            <span class="li_quick_icon"><i class="li_iconfont li_icon_info"></i></span>
+            <span class="li_quick_label">科普</span>
+          </a>
+          <a class="li_quick_item" href="exercises.html">
+            <span class="li_quick_icon"><i class="li_iconfont li_icon_bookmark"></i></span>
+            <span class="li_quick_label">动作库</span>
+          </a>
+          <a class="li_quick_item" href="plans.html">
+            <span class="li_quick_icon"><i class="li_iconfont li_icon_clock"></i></span>
+            <span class="li_quick_label">训练计划</span>
+          </a>
+          <a class="li_quick_item" href="tools.html">
+            <span class="li_quick_icon"><i class="li_iconfont li_icon_more"></i></span>
+            <span class="li_quick_label">训练工具</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分类 -->
     <section class="li_section">
       <div class="li_wrap">
         <div class="li_section_head">
           <h2 class="li_section_title"><small>Knowledge Map</small>按需求找内容</h2>
-          <p class="li_section_desc">从新手入门到运动康复，八个方向覆盖大多数人的真实训练问题。</p>
         </div>
-        <div class="li_cat_grid" id="li_category_grid"></div>
+        <div class="li_home_cat_grid" id="li_category_grid"></div>
       </div>
     </section>
 
+    <!-- 热门文章 -->
     <section class="li_section li_section_soft">
       <div class="li_wrap">
         <div class="li_section_head">
@@ -79,6 +245,7 @@
       </div>
     </section>
 
+    <!-- 精选动作 -->
     <section class="li_section">
       <div class="li_wrap">
         <div class="li_section_head">
@@ -89,6 +256,7 @@
       </div>
     </section>
 
+    <!-- 训练计划 -->
     <section class="li_section li_section_soft">
       <div class="li_wrap">
         <div class="li_section_head">
@@ -99,85 +267,38 @@
       </div>
     </section>
 
+    <!-- 留言 -->
     <section class="li_section">
       <div class="li_wrap">
-        <div class="li_photo_banner">
-          <img src="images/li_hero_gym.jpg" alt="健身房中的杠铃与训练场景">
-          <div class="li_photo_banner_content">
-            <span class="li_eyebrow" style="color:#a8f04a">Start Today</span>
-            <h2>看懂原理只是第一步<br>今天先练好一个标准动作</h2>
-            <p>从动作库挑一个动作，按步骤完成三组。坚持两周，你会重新认识自己的身体。</p>
-            <a class="li_btn" href="exercises.html">去动作库选动作 <i class="li_iconfont li_icon_arrow_right"></i></a>
+        <span class="li_eyebrow">Stay Curious</span>
+        <h2 class="li_section_title li_home_msg_title">有问题？直接问我们</h2>
+        <p class="li_section_desc li_home_msg_desc">训练中的困惑、想看的话题，都可以留言。我们会挑选高频问题整理成科普文章。</p>
+        <form class="li_form" id="li_message_form">
+          <div class="li_field">
+            <label for="li_name">昵称</label>
+            <input id="li_name" name="li_name" type="text" maxlength="30" placeholder="怎么称呼你" required>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="li_section">
-      <div class="li_wrap">
-        <div class="li_form_wrap">
-          <div>
-            <span class="li_eyebrow" style="color:#4fae2e">Stay Curious</span>
-            <h2 class="li_section_title">有问题？<br>直接问我们</h2>
-            <p class="li_section_desc" style="margin-top:14px">训练中的困惑、想看的话题，都可以留言。我们会挑选高频问题整理成科普文章。</p>
-            <p class="li_section_desc" style="margin-top:14px">也欢迎在 <a class="li_link_more" href="about.html">关于我们</a> 页面了解网站的编写原则。</p>
+          <div class="li_field">
+            <label for="li_contact">联系方式（选填）</label>
+            <input id="li_contact" name="li_contact" type="text" maxlength="60" placeholder="邮箱或微信">
           </div>
-          <div>
-            <form class="li_form" id="li_message_form">
-              <div class="li_field">
-                <label for="li_name">昵称</label>
-                <input id="li_name" name="li_name" type="text" maxlength="30" placeholder="怎么称呼你" required>
-              </div>
-              <div class="li_field">
-                <label for="li_contact">联系方式（选填）</label>
-                <input id="li_contact" name="li_contact" type="text" maxlength="60" placeholder="邮箱或微信">
-              </div>
-              <div class="li_field">
-                <label for="li_content">留言内容</label>
-                <textarea id="li_content" name="li_content" rows="4" maxlength="500" placeholder="写下你的问题或建议" required></textarea>
-              </div>
-              <button class="li_btn" type="submit">提交留言</button>
-              <p class="li_form_note" id="li_form_note">留言会保存到数据库，并在“关于我们”页面展示。</p>
-            </form>
+          <div class="li_field">
+            <label for="li_content">留言内容</label>
+            <textarea id="li_content" name="li_content" rows="4" maxlength="500" placeholder="写下你的问题或建议" required></textarea>
           </div>
-        </div>
+          <button class="li_btn li_btn_block" type="submit" id="li_message_submit">提交留言</button>
+          <p class="li_form_note" id="li_form_note">留言会保存到数据库，并在“关于我们”页面展示。</p>
+        </form>
       </div>
     </section>
   </main>
 
   <footer class="li_footer">
     <div class="li_wrap">
-      <div class="li_footer_top">
-        <div>
-          <div class="li_footer_brand">
-            <img src="images/li_logo.svg" alt="力之云站标">
-            <span>力之云健身科普</span>
-          </div>
-          <p>用科学解释训练，用耐心对待身体。<br>本站内容仅作科普参考，不替代专业医疗建议。</p>
-        </div>
-        <div>
-          <h4>内容</h4>
-          <div class="li_footer_links">
-            <a href="knowledge.html">健身科普</a>
-            <a href="exercises.html">动作库</a>
-            <a href="plans.html">训练计划</a>
-          </div>
-        </div>
-        <div>
-          <h4>关于</h4>
-          <div class="li_footer_links">
-            <a href="about.html">网站介绍</a>
-            <a href="about.html#li_message_board">留言反馈</a>
-          </div>
-        </div>
-        <div>
-          <h4>声明</h4>
-          <p>姓名：lzy<br>学号：527<br>课程：高级网页设计</p>
-        </div>
-      </div>
+      <p>力之云 · 用科学解释训练，用耐心对待身体。</p>
       <div class="li_footer_bottom">
-        <span>© 2026 力之云 · 健身运动科普</span>
-        <span>原生 HTML / CSS / JavaScript 构建</span>
+        <span>姓名：lzy · 学号：527</span>
+        <span>© 2026 力之云</span>
       </div>
     </div>
   </footer>

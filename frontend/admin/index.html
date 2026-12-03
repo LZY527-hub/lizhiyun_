@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>数据仪表盘 · 力之云管理后台</title>
+  <meta name="description" content="力之云管理后台数据仪表盘，汇总文章、动作、用户与 AI 问答数据。">
+  <link rel="icon" href="../images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/li_style.css">
+  <link rel="stylesheet" href="../css/li_admin.css">
+</head>
+<body class="li_admin_page" data-li-no-tabbar="1">
+  <div id="li_admin_layout"></div>
+
+  <main class="li_admin_main">
+    <div class="li_admin_page_head">
+      <div>
+        <h1>数据仪表盘</h1>
+        <p>汇总全站内容与用户概览，数据接入后自动刷新。</p>
+      </div>
+    </div>
+
+    <!-- 统计卡：数值由 li_admin_dashboard.js 调用 /admin/stat/overview 后填充 -->
+    <section class="li_admin_stat_grid" aria-label="核心统计">
+      <div class="li_admin_stat_card">
+        <strong id="li_stat_article">--</strong>
+        <span>文章总数</span>
+      </div>
+      <div class="li_admin_stat_card">
+        <strong id="li_stat_exercise">--</strong>
+        <span>动作总数</span>
+      </div>
+      <div class="li_admin_stat_card">
+        <strong id="li_stat_user">--</strong>
+        <span>注册用户</span>
+      </div>
+      <div class="li_admin_stat_card">
+        <strong id="li_stat_llm">--</strong>
+        <span>近 7 天 AI 问答</span>
+      </div>
+    </section>
+
+    <p class="li_admin_stat_note" id="li_stat_extra">训练计划 — 个 · 用户收藏 — 次</p>
+
+    <!-- 图表：ECharts 实例由 li_admin_dashboard.js 按接口数据创建 -->
+    <section class="li_admin_chart_grid" aria-label="数据图表">
+      <div class="li_admin_chart_panel">
+        <h2>文章分类分布</h2>
+        <div class="li_admin_chart" id="li_chart_category"></div>
+      </div>
+      <div class="li_admin_chart_panel">
+        <h2>近 7 天新增用户与 AI 问答</h2>
+        <div class="li_admin_chart" id="li_chart_trend"></div>
+      </div>
+      <div class="li_admin_chart_panel">
+        <h2>动作部位分布</h2>
+        <div class="li_admin_chart" id="li_admin_body_chart"></div>
+      </div>
+    </section>
+
+    <!-- 最近内容：由 li_admin_dashboard.js 渲染最新文章与最新注册用户 -->
+    <section class="li_admin_card">
+      <h2>最新文章 / 最新注册用户</h2>
+      <div class="li_admin_recent" id="li_admin_recent">
+        <div class="li_admin_empty">加载中…</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/li_api.js"></script>
+  <script src="../js/li_common.js"></script>
+  <script src="../js/vendor/echarts.min.js"></script>
+  <script src="./js/li_admin_common.js"></script>
+  <script src="./js/li_admin_dashboard.js"></script>
+</body>
+</html>

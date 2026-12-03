@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>动作管理 · 力之云管理后台</title>
+  <meta name="description" content="力之云管理后台动作库管理：搜索、部位与难度筛选、分页、新增与编辑健身动作。">
+  <link rel="icon" href="../images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/li_style.css">
+  <link rel="stylesheet" href="../css/li_admin.css">
+  <style>
+    /* 动作管理页独特样式（li_ 前缀） */
+    .li_admin_search_input,
+    .li_admin_filter_select {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--li_line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--li_ink);
+      font-size: 13px;
+    }
+
+    .li_admin_search_input {
+      width: 180px;
+      max-width: 44vw;
+    }
+
+    .li_admin_toolbar .li_admin_btn.li_primary {
+      margin-left: auto;
+    }
+
+    .li_admin_table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .li_admin_table .li_admin_cell_name {
+      min-width: 120px;
+      max-width: 160px;
+      white-space: normal;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .li_admin_table .li_admin_cell_target {
+      min-width: 160px;
+      max-width: 220px;
+      white-space: normal;
+      line-height: 1.5;
+    }
+
+    .li_admin_row_actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .li_admin_badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--li_soft);
+      color: var(--li_muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .li_admin_badge.li_level_1 {
+      background: rgba(168, 240, 74, 0.28);
+      color: #35701b;
+    }
+
+    .li_admin_badge.li_level_2 {
+      background: rgba(92, 225, 230, 0.24);
+      color: #146c72;
+    }
+
+    .li_admin_badge.li_level_3 {
+      background: rgba(194, 65, 12, 0.1);
+      color: var(--li_danger);
+    }
+
+    /* 弹层中的表单需要撑满并让正文可滚动 */
+    .li_admin_modal_panel form {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .li_admin_textarea_tall {
+      min-height: 200px;
+    }
+  </style>
+</head>
+<body class="li_admin_page" data-li-no-tabbar="1">
+  <div id="li_admin_layout"></div>
+
+  <main class="li_admin_main">
+    <div class="li_admin_page_head">
+      <div>
+        <h1>动作管理</h1>
+        <p>维护动作库的部位、难度、器械与训练要点，支持关键词搜索、部位与难度筛选。</p>
+      </div>
+    </div>
+
+    <section class="li_admin_card">
+      <form class="li_admin_toolbar" id="li_exercise_search_form">
+        <input type="search" class="li_admin_search_input" id="li_exercise_keyword" placeholder="搜索动作名称或肌群" aria-label="搜索动作">
+        <select class="li_admin_filter_select" id="li_exercise_filter_body" aria-label="按部位筛选">
+          <option value="">全部部位</option>
+        </select>
+        <select class="li_admin_filter_select" id="li_exercise_filter_difficulty" aria-label="按难度筛选">
+          <option value="">全部难度</option>
+          <option value="入门">入门</option>
+          <option value="进阶">进阶</option>
+          <option value="高阶">高阶</option>
+        </select>
+        <button type="submit" class="li_admin_btn">搜索</button>
+        <button type="button" class="li_admin_btn li_primary" id="li_exercise_add">新增动作</button>
+      </form>
+
+      <div class="li_admin_table" id="li_exercise_table">
+        <div class="li_admin_empty">暂无数据</div>
+      </div>
+      <div id="li_exercise_pager"></div>
+    </section>
+  </main>
+
+  <!-- 新增 / 编辑动作弹层 -->
+  <div class="li_admin_modal" id="li_exercise_modal">
+    <div class="li_admin_modal_panel" role="dialog" aria-modal="true" aria-labelledby="li_exercise_modal_title">
+      <div class="li_admin_modal_head">
+        <h3 id="li_exercise_modal_title">新增动作</h3>
+        <button type="button" class="li_admin_modal_close" data-li-close aria-label="关闭">×</button>
+      </div>
+      <form id="li_exercise_form" novalidate>
+        <div class="li_admin_modal_body">
+          <div class="li_admin_form_grid">
+            <div class="li_field li_span_2">
+              <label for="li_exercise_name">动作名称 *</label>
+              <input type="text" id="li_exercise_name" maxlength="60" placeholder="如：徒手深蹲">
+            </div>
+            <div class="li_field">
+              <label for="li_exercise_body">训练部位 *</label>
+              <select id="li_exercise_body"></select>
+            </div>
+            <div class="li_field">
+              <label for="li_exercise_difficulty">难度 *</label>
+              <select id="li_exercise_difficulty">
+                <option value="入门">入门</option>
+                <option value="进阶">进阶</option>
+                <option value="高阶">高阶</option>
+              </select>
+            </div>
+            <div class="li_field">
+              <label for="li_exercise_equipment">所需器械</label>
+              <input type="text" id="li_exercise_equipment" maxlength="50" placeholder="如：无器械 / 哑铃">
+            </div>
+            <div class="li_field">
+              <label for="li_exercise_target">目标肌群</label>
+              <input type="text" id="li_exercise_target" maxlength="100" placeholder="如：股四头肌、臀大肌">
+            </div>
+            <div class="li_field li_span_2">
+              <label for="li_exercise_steps">动作步骤 *</label>
+              <textarea id="li_exercise_steps" class="li_admin_textarea_tall" rows="8" placeholder="每个步骤一行"></textarea>
+            </div>
+            <div class="li_field li_span_2">
+              <label for="li_exercise_tips">常见错误与要点 *</label>
+              <textarea id="li_exercise_tips" class="li_admin_textarea_tall" rows="6" placeholder="每条提示一行"></textarea>
+            </div>
+            <div class="li_field">
+              <label for="li_exercise_duration">建议时长 / 次数</label>
+              <input type="text" id="li_exercise_duration" maxlength="20" placeholder="如：3 组 × 15 次">
+            </div>
+            <div class="li_field">
+              <label for="li_exercise_calories">参考消耗</label>
+              <input type="text" id="li_exercise_calories" maxlength="20" placeholder="如：约 6 千卡/分钟">
+            </div>
+          </div>
+          <div class="li_admin_form_error" id="li_exercise_form_error" role="alert"></div>
+        </div>
+        <div class="li_admin_modal_foot">
+          <button type="button" class="li_admin_btn" data-li-close>取消</button>
+          <button type="submit" class="li_admin_btn li_primary" id="li_exercise_submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/li_api.js"></script>
+  <script src="../js/li_common.js"></script>
+  <script src="./js/li_admin_common.js"></script>
+  <script src="./js/li_admin_exercises.js"></script>
+</body>
+</html>

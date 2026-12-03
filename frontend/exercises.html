@@ -3,28 +3,70 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>动作库 · 力之云</title>
   <meta name="description" content="深蹲、卧推、硬拉、引体向上等标准健身动作的要领与常见错误。">
   <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/li_style.css">
   <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    /* 动作库专属样式 */
+    .li_header_title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .li_back_icon {
+      transform: rotate(180deg);
+    }
+
+    .li_filter_group {
+      display: grid;
+      gap: 6px;
+    }
+
+    .li_filter_label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--li_muted);
+    }
+
+    .li_load_more_wrap {
+      display: grid;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .li_load_more_wrap [hidden] {
+      display: none !important;
+    }
+
+    .li_list_end {
+      padding: 8px 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--li_muted);
+    }
+  </style>
 </head>
-<body class="li_page">
+<body class="li_page" data-li-tab="exercise">
   <header class="li_header">
     <div class="li_wrap li_header_inner">
-      <a class="li_brand" href="index.html">
-        <img src="images/li_logo.svg" alt="力之云站标">
-        <span>力之云<small>FITNESS SCIENCE</small></span>
+      <a class="li_header_back" href="javascript:history.back()" aria-label="返回上一页">
+        <i class="li_iconfont li_icon_arrow_right li_back_icon"></i>
       </a>
-      <button class="li_nav_toggle" type="button" aria-label="打开导航"><i></i></button>
-      <nav class="li_nav">
-        <a class="li_nav_link" href="index.html">首页</a>
-        <a class="li_nav_link" href="knowledge.html">健身科普</a>
-        <a class="li_nav_link li_active" href="exercises.html">动作库</a>
-        <a class="li_nav_link" href="plans.html">训练计划</a>
-        <a class="li_nav_link" href="about.html">关于我们</a>
-      </nav>
+      <span class="li_header_title">动作库</span>
+      <a class="li_header_search" href="search.html" aria-label="搜索内容">
+        <i class="li_iconfont li_icon_search"></i>
+      </a>
     </div>
   </header>
 
@@ -40,50 +82,36 @@
     <section class="li_section">
       <div class="li_wrap">
         <div class="li_filter_bar">
-          <div class="li_chips" id="li_body_chips"></div>
-          <form class="li_search" id="li_exercise_search">
+          <div class="li_filter_group">
+            <span class="li_filter_label">训练部位</span>
+            <div class="li_chips" id="li_body_chips"></div>
+          </div>
+          <div class="li_filter_group">
+            <span class="li_filter_label">难度</span>
+            <div class="li_chips" id="li_difficulty_chips"></div>
+          </div>
+          <form class="li_search" id="li_exercise_search" role="search">
             <input type="search" id="li_exercise_keyword" placeholder="搜索动作名称或肌群" aria-label="搜索动作">
             <button type="submit"><i class="li_iconfont li_icon_search"></i> 搜索</button>
           </form>
         </div>
+
         <div class="li_ex_grid" id="li_exercise_list"></div>
+
+        <div class="li_load_more_wrap">
+          <button type="button" class="li_btn li_btn_outline li_btn_block" id="li_exercise_more" hidden>加载更多</button>
+          <p class="li_list_end" id="li_exercise_end" hidden>已经到底了</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="li_footer">
     <div class="li_wrap">
-      <div class="li_footer_top">
-        <div>
-          <div class="li_footer_brand">
-            <img src="images/li_logo.svg" alt="力之云站标">
-            <span>力之云健身科普</span>
-          </div>
-          <p>用科学解释训练，用耐心对待身体。<br>本站内容仅作科普参考，不替代专业医疗建议。</p>
-        </div>
-        <div>
-          <h4>内容</h4>
-          <div class="li_footer_links">
-            <a href="knowledge.html">健身科普</a>
-            <a href="exercises.html">动作库</a>
-            <a href="plans.html">训练计划</a>
-          </div>
-        </div>
-        <div>
-          <h4>关于</h4>
-          <div class="li_footer_links">
-            <a href="about.html">网站介绍</a>
-            <a href="about.html#li_message_board">留言反馈</a>
-          </div>
-        </div>
-        <div>
-          <h4>声明</h4>
-          <p>姓名：lzy<br>学号：527<br>课程：高级网页设计</p>
-        </div>
-      </div>
+      <p>力之云 · 用科学解释训练，用耐心对待身体。</p>
       <div class="li_footer_bottom">
-        <span>© 2026 力之云 · 健身运动科普</span>
-        <span>原生 HTML / CSS / JavaScript 构建</span>
+        <span>姓名：lzy · 学号：527</span>
+        <span>© 2026 力之云</span>
       </div>
     </div>
   </footer>

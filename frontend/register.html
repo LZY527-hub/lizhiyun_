@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>注册 · 力之云</title>
+  <meta name="description" content="注册力之云账号，收藏动作、记录训练计划，系统学习健身运动科普知识。">
+  <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/li_style.css">
+  <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    /* 注册页专属样式（li_ 前缀，不修改 li_style.css） */
+    body.li_auth_page {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      padding: 0 0 env(safe-area-inset-bottom);
+    }
+
+    .li_auth_main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 16px 36px;
+    }
+
+    .li_auth_card {
+      max-width: 420px;
+      padding: 26px 22px 24px;
+    }
+
+    .li_auth_form {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .li_auth_home {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .li_auth_home:active {
+      background: rgba(168, 240, 74, 0.18);
+    }
+
+    .li_auth_switch {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--li_muted);
+    }
+
+    .li_auth_switch a {
+      color: var(--li_accent_deep);
+      font-weight: 700;
+    }
+
+    .li_auth_back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      margin-top: 12px;
+      border: 1px solid var(--li_line);
+      border-radius: 12px;
+      color: var(--li_ink_soft);
+      font-size: 13.5px;
+      transition: border-color 0.18s ease;
+    }
+
+    .li_auth_back:active {
+      border-color: var(--li_accent_deep);
+    }
+
+    .li_auth_note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #90a0ae;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="li_auth_page">
+  <header class="li_header">
+    <div class="li_wrap li_header_inner">
+      <a class="li_brand" href="index.html">
+        <img src="images/li_logo.svg" alt="力之云站标">
+        <span>力之云<small>FITNESS SCIENCE</small></span>
+      </a>
+      <div class="li_header_actions">
+        <a class="li_auth_home" href="index.html">返回首页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="li_auth_main">
+    <section class="li_auth_card">
+      <span class="li_eyebrow">Join Us</span>
+      <h1>创建你的账号</h1>
+      <p>注册后可以收藏动作、保存训练计划，并把训练疑问留在留言区。</p>
+
+      <form class="li_form li_auth_form" id="li_register_form" novalidate>
+        <div class="li_field">
+          <label for="li_reg_username">用户名</label>
+          <input id="li_reg_username" name="li_username" type="text" maxlength="16"
+                 autocomplete="username" placeholder="4-16 位字母、数字或下划线" required>
+        </div>
+
+        <div class="li_field">
+          <label for="li_reg_nickname">昵称</label>
+          <input id="li_reg_nickname" name="li_nickname" type="text" maxlength="20"
+                 autocomplete="nickname" placeholder="1-20 个字，展示在留言和收藏中" required>
+        </div>
+
+        <div class="li_field">
+          <label for="li_reg_email">邮箱（选填）</label>
+          <input id="li_reg_email" name="li_email" type="email" maxlength="60"
+                 autocomplete="email" placeholder="用于找回账号，如 name@example.com">
+        </div>
+
+        <div class="li_field">
+          <label for="li_reg_password">密码</label>
+          <input id="li_reg_password" name="li_password" type="password" maxlength="20"
+                 autocomplete="new-password" placeholder="6-20 位，需同时包含字母和数字" required>
+          <p class="li_form_note">建议字母与数字混合，不要使用手机号或生日。</p>
+        </div>
+
+        <div class="li_field">
+          <label for="li_reg_confirm">确认密码</label>
+          <input id="li_reg_confirm" name="li_confirm" type="password" maxlength="20"
+                 autocomplete="new-password" placeholder="请再次输入密码" required>
+        </div>
+
+        <div class="li_form_error" id="li_register_error" hidden></div>
+
+        <button class="li_btn li_btn_block" type="submit" id="li_register_submit">注册</button>
+      </form>
+
+      <div class="li_auth_switch">已有账号？<a href="login.html">去登录</a></div>
+      <a class="li_auth_back" href="index.html">返回首页</a>
+      <div class="li_auth_note">我们只保存你的用户名、昵称与邮箱，用于登录和留言识别。</div>
+    </section>
+  </main>
+
+  <footer class="li_footer">
+    <div class="li_wrap">
+      <div class="li_footer_brand">
+        <img src="images/li_logo.svg" alt="力之云站标">
+        <span>力之云 · FITNESS SCIENCE</span>
+      </div>
+      <p>用科学解释训练，用耐心对待身体。从第一篇科普开始建立正确认知。</p>
+      <div class="li_footer_bottom">
+        <span>姓名：lzy · 学号：527</span>
+        <span>© 2026 力之云</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/li_api.js"></script>
+  <script src="js/li_common.js"></script>
+  <script src="js/li_register.js"></script>
+</body>
+</html>

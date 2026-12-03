@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>文章管理 · 力之云管理后台</title>
+  <meta name="description" content="力之云管理后台文章管理：搜索、分类筛选、分页、新增与编辑科普文章。">
+  <link rel="icon" href="../images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/li_style.css">
+  <link rel="stylesheet" href="../css/li_admin.css">
+  <style>
+    /* 文章管理页独特样式（li_ 前缀） */
+    .li_admin_search_input,
+    .li_admin_filter_select {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--li_line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--li_ink);
+      font-size: 13px;
+    }
+
+    .li_admin_search_input {
+      width: 190px;
+      max-width: 46vw;
+    }
+
+    .li_admin_toolbar .li_admin_btn.li_primary {
+      margin-left: auto;
+    }
+
+    .li_admin_table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .li_admin_table .li_admin_cell_title {
+      min-width: 180px;
+      max-width: 280px;
+      white-space: normal;
+      line-height: 1.5;
+    }
+
+    .li_admin_row_actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .li_admin_badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--li_soft);
+      color: var(--li_muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .li_admin_badge.li_on {
+      background: rgba(168, 240, 74, 0.28);
+      color: #35701b;
+    }
+
+    /* 弹层中的表单需要撑满并让正文可滚动 */
+    .li_admin_modal_panel form {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .li_admin_textarea_tall {
+      min-height: 240px;
+    }
+  </style>
+</head>
+<body class="li_admin_page" data-li-no-tabbar="1">
+  <div id="li_admin_layout"></div>
+
+  <main class="li_admin_main">
+    <div class="li_admin_page_head">
+      <div>
+        <h1>文章管理</h1>
+        <p>维护科普文章的分类、摘要、正文与发布时间，支持关键词搜索、分类筛选与分页浏览。</p>
+      </div>
+    </div>
+
+    <section class="li_admin_card">
+      <form class="li_admin_toolbar" id="li_article_search_form">
+        <input type="search" class="li_admin_search_input" id="li_article_keyword" placeholder="搜索标题或摘要" aria-label="搜索文章">
+        <select class="li_admin_filter_select" id="li_article_filter_category" aria-label="按分类筛选">
+          <option value="">全部分类</option>
+        </select>
+        <button type="submit" class="li_admin_btn">搜索</button>
+        <button type="button" class="li_admin_btn li_primary" id="li_article_add">新增文章</button>
+      </form>
+
+      <div class="li_admin_table" id="li_article_table">
+        <div class="li_admin_empty">暂无数据</div>
+      </div>
+      <div id="li_article_pager"></div>
+    </section>
+  </main>
+
+  <!-- 新增 / 编辑文章弹层 -->
+  <div class="li_admin_modal" id="li_article_modal">
+    <div class="li_admin_modal_panel" role="dialog" aria-modal="true" aria-labelledby="li_article_modal_title">
+      <div class="li_admin_modal_head">
+        <h3 id="li_article_modal_title">新增文章</h3>
+        <button type="button" class="li_admin_modal_close" data-li-close aria-label="关闭">×</button>
+      </div>
+      <form id="li_article_form" novalidate>
+        <div class="li_admin_modal_body">
+          <div class="li_admin_form_grid">
+            <div class="li_field">
+              <label for="li_article_category">分类 *</label>
+              <select id="li_article_category"></select>
+            </div>
+            <div class="li_field">
+              <label for="li_article_author">作者</label>
+              <input type="text" id="li_article_author" maxlength="30" placeholder="如：力之云编辑部">
+            </div>
+            <div class="li_field li_span_2">
+              <label for="li_article_title">标题 *</label>
+              <input type="text" id="li_article_title" maxlength="120" placeholder="请输入文章标题">
+            </div>
+            <div class="li_field li_span_2">
+              <label for="li_article_summary">摘要</label>
+              <textarea id="li_article_summary" maxlength="300" rows="3" placeholder="一句话说明文章价值"></textarea>
+            </div>
+            <div class="li_field li_span_2">
+              <label for="li_article_content">正文 *</label>
+              <textarea id="li_article_content" class="li_admin_textarea_tall" rows="12" placeholder="段落之间用换行分隔"></textarea>
+            </div>
+            <div class="li_field">
+              <label for="li_article_hot">是否热门</label>
+              <select id="li_article_hot">
+                <option value="0">普通</option>
+                <option value="1">热门</option>
+              </select>
+            </div>
+            <div class="li_field">
+              <label for="li_article_publish_time">发布时间</label>
+              <input type="datetime-local" id="li_article_publish_time">
+            </div>
+          </div>
+          <div class="li_admin_form_error" id="li_article_form_error" role="alert"></div>
+        </div>
+        <div class="li_admin_modal_foot">
+          <button type="button" class="li_admin_btn" data-li-close>取消</button>
+          <button type="submit" class="li_admin_btn li_primary" id="li_article_submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/li_api.js"></script>
+  <script src="../js/li_common.js"></script>
+  <script src="./js/li_admin_common.js"></script>
+  <script src="./js/li_admin_articles.js"></script>
+</body>
+</html>

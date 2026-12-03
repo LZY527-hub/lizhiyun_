@@ -3,27 +3,106 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>文章详情 · 力之云</title>
+  <meta name="description" content="力之云健身科普文章详情，附 FitQ&A 健身助手入口。">
   <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/li_style.css">
   <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    /* 文章详情专属样式 */
+    .li_header_title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .li_back_icon {
+      transform: rotate(180deg);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .li_article_fav {
+      margin: 22px 0 6px;
+    }
+
+    .li_fav_btn.li_fav_active {
+      background: var(--li_dark);
+      background-image: none;
+      border-color: var(--li_dark);
+      color: var(--li_accent);
+    }
+
+    .li_fav_btn.li_fav_active .li_iconfont {
+      color: var(--li_accent);
+    }
+
+    .li_ai_intro {
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--li_muted);
+    }
+
+    .li_ai_answer {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--li_soft);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--li_ink_soft);
+      overflow-wrap: break-word;
+    }
+
+    .li_ai_answer p + p {
+      margin-top: 6px;
+    }
+
+    .li_ai_form {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .li_ai_form input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 14px;
+      border: 1px solid var(--li_line);
+      border-radius: 12px;
+      background: var(--li_soft);
+      font-size: 14px;
+      color: var(--li_ink);
+      outline: none;
+    }
+
+    .li_ai_form input:focus {
+      border-color: var(--li_accent_deep);
+      background: #ffffff;
+    }
+  </style>
 </head>
-<body class="li_page">
+<body class="li_page" data-li-tab="knowledge">
   <header class="li_header">
     <div class="li_wrap li_header_inner">
-      <a class="li_brand" href="index.html">
-        <img src="images/li_logo.svg" alt="力之云站标">
-        <span>力之云<small>FITNESS SCIENCE</small></span>
+      <a class="li_header_back" href="javascript:history.back()" aria-label="返回上一页">
+        <i class="li_iconfont li_icon_arrow_right li_back_icon"></i>
       </a>
-      <button class="li_nav_toggle" type="button" aria-label="打开导航"><i></i></button>
-      <nav class="li_nav">
-        <a class="li_nav_link" href="index.html">首页</a>
-        <a class="li_nav_link li_active" href="knowledge.html">健身科普</a>
-        <a class="li_nav_link" href="exercises.html">动作库</a>
-        <a class="li_nav_link" href="plans.html">训练计划</a>
-        <a class="li_nav_link" href="about.html">关于我们</a>
-      </nav>
+      <span class="li_header_title">文章详情</span>
+      <a class="li_header_search" href="search.html" aria-label="搜索内容">
+        <i class="li_iconfont li_icon_search"></i>
+      </a>
     </div>
   </header>
 
@@ -38,12 +117,20 @@
     <div class="li_wrap">
       <div class="li_detail_layout">
         <article>
-          <div class="li_article_head">
-            <div class="li_article_info" id="li_article_info"></div>
-          </div>
+          <div class="li_detail_cover" id="li_detail_cover" hidden></div>
+          <div class="li_article_info" id="li_article_info"></div>
           <div class="li_prose" id="li_article_content"></div>
-          <div class="li_related" id="li_related"></div>
+
+          <div class="li_article_fav">
+            <button class="li_btn li_btn_outline li_btn_block li_fav_btn" type="button" id="li_fav_btn" aria-pressed="false">
+              <i class="li_iconfont li_icon_bookmark"></i>
+              <span id="li_fav_text">收藏文章</span>
+            </button>
+          </div>
+
+          <div class="li_related" id="li_related" hidden></div>
         </article>
+
         <aside class="li_aside">
           <div class="li_aside_card">
             <h4>文章信息</h4>
@@ -52,7 +139,7 @@
           <div class="li_aside_card">
             <h4>继续学习</h4>
             <p>看懂原理之后，去动作库确认自己的动作细节是否正确。</p>
-            <a class="li_btn li_btn_small" href="exercises.html">打开动作库</a>
+            <a class="li_btn li_btn_sm" href="exercises.html">打开动作库</a>
           </div>
         </aside>
       </div>
@@ -61,43 +148,41 @@
 
   <footer class="li_footer">
     <div class="li_wrap">
-      <div class="li_footer_top">
-        <div>
-          <div class="li_footer_brand">
-            <img src="images/li_logo.svg" alt="力之云站标">
-            <span>力之云健身科普</span>
-          </div>
-          <p>用科学解释训练，用耐心对待身体。<br>本站内容仅作科普参考，不替代专业医疗建议。</p>
-        </div>
-        <div>
-          <h4>内容</h4>
-          <div class="li_footer_links">
-            <a href="knowledge.html">健身科普</a>
-            <a href="exercises.html">动作库</a>
-            <a href="plans.html">训练计划</a>
-          </div>
-        </div>
-        <div>
-          <h4>关于</h4>
-          <div class="li_footer_links">
-            <a href="about.html">网站介绍</a>
-            <a href="about.html#li_message_board">留言反馈</a>
-          </div>
-        </div>
-        <div>
-          <h4>声明</h4>
-          <p>姓名：lzy<br>学号：527<br>课程：高级网页设计</p>
-        </div>
-      </div>
+      <p>力之云 · 用科学解释训练，用耐心对待身体。</p>
       <div class="li_footer_bottom">
-        <span>© 2026 力之云 · 健身运动科普</span>
-        <span>原生 HTML / CSS / JavaScript 构建</span>
+        <span>姓名：lzy · 学号：527</span>
+        <span>© 2026 力之云</span>
       </div>
     </div>
   </footer>
 
+  <button class="li_fab" type="button" id="li_ai_fab" aria-label="打开 FitQ&A 健身助手">
+    <i class="li_iconfont li_icon_feedback"></i>
+  </button>
+
+  <div class="li_drawer" id="li_ai_drawer" role="dialog" aria-modal="true" aria-labelledby="li_ai_title">
+    <div class="li_drawer_head">
+      <h3 id="li_ai_title">FitQ&amp;A 健身助手</h3>
+      <button type="button" id="li_ai_close" aria-label="关闭助手">&times;</button>
+    </div>
+    <div class="li_drawer_body">
+      <p class="li_ai_intro" id="li_ai_intro">关于这篇文章，有不清楚的地方可以直接问。</p>
+      <div class="li_chips" id="li_ai_suggest">
+        <button type="button" class="li_chip" data-ask="这篇文章的核心结论是什么？">核心结论</button>
+        <button type="button" class="li_chip" data-ask="新手应该怎么安排训练频率？">训练频率</button>
+        <button type="button" class="li_chip" data-ask="怎么判断动作是否标准？">动作标准</button>
+      </div>
+      <div class="li_ai_answer" id="li_ai_answer">有问题可以直接问我，我会用三两句话说清结论和注意事项。</div>
+      <form class="li_ai_form" id="li_ai_form">
+        <input type="text" id="li_ai_input" placeholder="输入你的问题" maxlength="100" aria-label="输入你的问题">
+        <button class="li_btn li_btn_sm" type="submit">发送</button>
+      </form>
+    </div>
+  </div>
+
   <script src="js/li_api.js"></script>
   <script src="js/li_common.js"></script>
+  <script src="js/li_ai.js"></script>
   <script src="js/li_knowledge_detail.js"></script>
 </body>
 </html>

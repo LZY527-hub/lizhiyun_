@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>计划管理 · 力之云管理后台</title>
+  <meta name="description" content="力之云管理后台训练计划管理：搜索、分页、新增与编辑训练计划。">
+  <link rel="icon" href="../images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/li_style.css">
+  <link rel="stylesheet" href="../css/li_admin.css">
+  <style>
+    /* 计划管理页独特样式（li_ 前缀） */
+    .li_admin_search_input {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--li_line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--li_ink);
+      font-size: 13px;
+      width: 200px;
+      max-width: 50vw;
+    }
+
+    .li_admin_toolbar .li_admin_btn.li_primary {
+      margin-left: auto;
+    }
+
+    .li_admin_table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .li_admin_table .li_admin_cell_name {
+      min-width: 160px;
+      max-width: 220px;
+      white-space: normal;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .li_admin_row_actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .li_admin_plan_unit {
+      color: var(--li_muted);
+      font-size: 11.5px;
+      margin-left: 2px;
+    }
+
+    /* 弹层中的表单需要撑满并让正文可滚动 */
+    .li_admin_modal_panel form {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .li_admin_textarea_tall {
+      min-height: 200px;
+    }
+  </style>
+</head>
+<body class="li_admin_page" data-li-no-tabbar="1">
+  <div id="li_admin_layout"></div>
+
+  <main class="li_admin_main">
+    <div class="li_admin_page_head">
+      <div>
+        <h1>计划管理</h1>
+        <p>维护训练计划的目标、适合人群、周期与每周安排，支持关键词搜索与分页浏览。</p>
+      </div>
+    </div>
+
+    <section class="li_admin_card">
+      <form class="li_admin_toolbar" id="li_plan_search_form">
+        <input type="search" class="li_admin_search_input" id="li_plan_keyword" placeholder="搜索计划名称或目标" aria-label="搜索训练计划">
+        <button type="submit" class="li_admin_btn">搜索</button>
+        <button type="button" class="li_admin_btn li_primary" id="li_plan_add">新增计划</button>
+      </form>
+
+      <div class="li_admin_table" id="li_plan_table">
+        <div class="li_admin_empty">暂无数据</div>
+      </div>
+      <div id="li_plan_pager"></div>
+    </section>
+  </main>
+
+  <!-- 新增 / 编辑计划弹层 -->
+  <div class="li_admin_modal" id="li_plan_modal">
+    <div class="li_admin_modal_panel" role="dialog" aria-modal="true" aria-labelledby="li_plan_modal_title">
+      <div class="li_admin_modal_head">
+        <h3 id="li_plan_modal_title">新增计划</h3>
+        <button type="button" class="li_admin_modal_close" data-li-close aria-label="关闭">×</button>
+      </div>
+      <form id="li_plan_form" novalidate>
+        <div class="li_admin_modal_body">
+          <div class="li_admin_form_grid">
+            <div class="li_field li_span_2">
+              <label for="li_plan_name">计划名称 *</label>
+              <input type="text" id="li_plan_name" maxlength="80" placeholder="如：新手四周适应计划">
+            </div>
+            <div class="li_field">
+              <label for="li_plan_goal">训练目标 *</label>
+              <input type="text" id="li_plan_goal" maxlength="30" placeholder="如：减脂 / 增肌 / 建立习惯">
+            </div>
+            <div class="li_field">
+              <label for="li_plan_level">适合人群 *</label>
+              <input type="text" id="li_plan_level" maxlength="20" placeholder="如：零基础 / 有基础 / 进阶">
+            </div>
+            <div class="li_field">
+              <label for="li_plan_weeks">周期（周）*</label>
+              <input type="number" id="li_plan_weeks" min="1" max="52" step="1" placeholder="4">
+            </div>
+            <div class="li_field">
+              <label for="li_plan_days">每周训练天数 *</label>
+              <input type="number" id="li_plan_days" min="1" max="7" step="1" placeholder="3">
+            </div>
+            <div class="li_field">
+              <label for="li_plan_duration">单次时长（分钟）*</label>
+              <input type="number" id="li_plan_duration" min="1" max="240" step="1" placeholder="40">
+            </div>
+            <div class="li_field li_span_2">
+              <label for="li_plan_description">计划说明 *</label>
+              <textarea id="li_plan_description" class="li_admin_textarea_tall" rows="6" placeholder="说明训练重点与注意事项"></textarea>
+            </div>
+            <div class="li_field li_span_2">
+              <label for="li_plan_schedule">每周安排 *</label>
+              <textarea id="li_plan_schedule" class="li_admin_textarea_tall" rows="8" placeholder="每天一行，如：周一：深蹲 3 组 + 俯卧撑 3 组"></textarea>
+            </div>
+          </div>
+          <div class="li_admin_form_error" id="li_plan_form_error" role="alert"></div>
+        </div>
+        <div class="li_admin_modal_foot">
+          <button type="button" class="li_admin_btn" data-li-close>取消</button>
+          <button type="submit" class="li_admin_btn li_primary" id="li_plan_submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/li_api.js"></script>
+  <script src="../js/li_common.js"></script>
+  <script src="./js/li_admin_common.js"></script>
+  <script src="./js/li_admin_plans.js"></script>
+</body>
+</html>

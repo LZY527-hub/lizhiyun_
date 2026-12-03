@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>管理后台登录 · 力之云</title>
+  <meta name="description" content="力之云健身运动科普网站管理后台登录入口，仅限管理员账号访问。">
+  <link rel="icon" href="../images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/li_style.css">
+  <link rel="stylesheet" href="../css/li_admin.css">
+</head>
+<body class="li_admin_page" data-li-no-tabbar="1">
+  <div class="li_admin_login">
+    <section class="li_admin_login_card">
+      <div class="li_admin_login_logo" aria-hidden="true">力</div>
+      <h1>力之云 · 管理后台</h1>
+      <p class="li_admin_login_sub">请使用管理员账号登录，管理文章、动作、训练计划与用户留言。</p>
+
+      <form class="li_admin_login_form" id="li_admin_login_form" novalidate>
+        <div class="li_field">
+          <label for="li_username">用户名</label>
+          <input type="text" id="li_username" name="li_username" autocomplete="username" placeholder="请输入管理员用户名" required>
+        </div>
+        <div class="li_field">
+          <label for="li_password">密码</label>
+          <input type="password" id="li_password" name="li_password" autocomplete="current-password" placeholder="请输入密码" required>
+        </div>
+        <div class="li_admin_form_error" id="li_login_error" role="alert"></div>
+        <button type="submit" class="li_btn li_btn_block" id="li_login_submit">登录后台</button>
+      </form>
+
+      <a class="li_admin_login_back" href="../index.html">返回前台首页</a>
+    </section>
+  </div>
+
+  <script src="../js/li_api.js"></script>
+  <script src="../js/li_common.js"></script>
+  <script>
+    /**
+     * 后台登录页：调用 POST /api/auth/login，仅允许 li_role === 'admin' 的账号进入后台
+     */
+    const li_login_form = document.getElementById('li_admin_login_form');
+    const li_login_error = document.getElementById('li_login_error');
+    const li_login_submit = document.getElementById('li_login_submit');
+
+    /**
+     * 显示登录错误
+     */
+    function li_login_show_error(li_message) {
+      li_login_error.textContent = li_message || '';
+      li_login_error.classList.toggle('li_show', Boolean(li_message));
+      if (li_message) console.error('[li_admin_login]', li_message);
+    }
+
+    /**
+     * 只允许跳转到本站 admin 目录内的相对 html 文件名，防止外跳
+     */
+    function li_login_redirect_target() {
+      const li_raw = li_get_query('redirect');
+      if (!li_raw) return 'index.html';
+      if (!/^[A-Za-z0-9_-]+\.html$/.test(li_raw)) return 'index.html';
+      if (li_raw === 'login.html') return 'index.html';
+      return li_raw;
+    }
+
+    /**
+     * 本地已有管理员登录态时直接进入后台
+     */
+    function li_login_skip_if_admin() {
+      const li_user = li_get_user();
+      const li_token = localStorage.getItem('li_token');
+      if (!li_token || !li_user || li_user.li_role !== 'admin') return false;
+      window.location.replace(li_login_redirect_target());
+      return true;
+    }
+
+    async function li_login_submit_handler(li_event) {
+      li_event.preventDefault();
+      li_login_show_error('');
+
+      const li_username = document.getElementById('li_username').value.trim();
+      const li_password = document.getElementById('li_password').value;
+
+      if (!li_username || !li_password) {
+        li_login_show_error('请输入用户名和密码');
+        return;
+      }
+
+      li_login_submit.disabled = true;
+      li_login_submit.textContent = '登录中…';
+
+      try {
+        const li_data = await li_request('/auth/login', {
+          method: 'POST',
+          body: { li_username, li_password }
+        });
+
+        const li_token = li_data && li_data.li_token;
+        const li_user = li_data && li_data.li_user;
+
+        if (!li_token || !li_user) {
+          throw new Error('登录返回数据不完整');
+        }
+
+        if (li_user.li_role !== 'admin') {
+          li_clear_auth();
+          li_login_show_error('该账号无管理员权限');
+          return;
+        }
+
+        li_set_auth(li_token, li_user);
+        console.log('[li_admin_login] 管理员登录成功', li_user);
+        li_toast('登录成功', 'success');
+        window.location.href = li_login_redirect_target();
+      } catch (li_err) {
+        console.error('[li_admin_login] 登录失败', li_err);
+        li_login_show_error(li_err && li_err.message ? li_err.message : '登录失败，请稍后重试');
+      } finally {
+        li_login_submit.disabled = false;
+        li_login_submit.textContent = '登录后台';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (li_login_skip_if_admin()) return;
+
+      if (li_get_query('denied') === '1') {
+        li_login_show_error('该账号无管理员权限，请使用管理员账号登录');
+      }
+
+      li_login_form.addEventListener('submit', li_login_submit_handler);
+      document.getElementById('li_username').focus();
+    });
+  </script>
+</body>
+</html>

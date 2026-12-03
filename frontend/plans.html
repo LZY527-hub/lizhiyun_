@@ -3,28 +3,115 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>训练计划 · 力之云</title>
   <meta name="description" content="新手适应、减脂 HIIT、增肌分化、居家训练等可直接执行的训练计划。">
   <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/li_style.css">
   <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    /* 训练计划专属样式 */
+    .li_header_title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .li_back_icon {
+      transform: rotate(180deg);
+    }
+
+    .li_plan_tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--li_line);
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    .li_plan_tools strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .li_plan_tools p {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--li_muted);
+    }
+
+    .li_plan_tools .li_btn {
+      flex: none;
+      white-space: nowrap;
+    }
+
+    .li_plan_card {
+      cursor: pointer;
+    }
+
+    .li_sched_row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(16, 24, 32, 0.08);
+    }
+
+    .li_sched_row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .li_sched_index {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: rgba(168, 240, 74, 0.22);
+      color: #2f6b1c;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .li_sched_text {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--li_ink_soft);
+      overflow-wrap: break-word;
+    }
+
+    .li_sched_loading {
+      font-size: 13px;
+      color: var(--li_muted);
+    }
+  </style>
 </head>
-<body class="li_page">
+<body class="li_page" data-li-tab="home">
   <header class="li_header">
     <div class="li_wrap li_header_inner">
-      <a class="li_brand" href="index.html">
-        <img src="images/li_logo.svg" alt="力之云站标">
-        <span>力之云<small>FITNESS SCIENCE</small></span>
+      <a class="li_header_back" href="javascript:history.back()" aria-label="返回上一页">
+        <i class="li_iconfont li_icon_arrow_right li_back_icon"></i>
       </a>
-      <button class="li_nav_toggle" type="button" aria-label="打开导航"><i></i></button>
-      <nav class="li_nav">
-        <a class="li_nav_link" href="index.html">首页</a>
-        <a class="li_nav_link" href="knowledge.html">健身科普</a>
-        <a class="li_nav_link" href="exercises.html">动作库</a>
-        <a class="li_nav_link li_active" href="plans.html">训练计划</a>
-        <a class="li_nav_link" href="about.html">关于我们</a>
-      </nav>
+      <span class="li_header_title">训练计划</span>
+      <a class="li_header_search" href="search.html" aria-label="搜索内容">
+        <i class="li_iconfont li_icon_search"></i>
+      </a>
     </div>
   </header>
 
@@ -39,10 +126,19 @@
 
     <section class="li_section">
       <div class="li_wrap">
+        <div class="li_plan_tools">
+          <div>
+            <strong>不知道选哪一份？</strong>
+            <p>回答几个问题，生成适合你的训练计划。</p>
+          </div>
+          <a class="li_btn li_btn_sm" href="tools.html">生成我的计划</a>
+        </div>
+
         <div class="li_plan_photo">
           <img src="images/li_plan_home.jpg" alt="居家训练场景">
           <span>从能坚持的强度开始</span>
         </div>
+
         <div class="li_plan_grid" id="li_plan_list"></div>
       </div>
     </section>
@@ -50,37 +146,10 @@
 
   <footer class="li_footer">
     <div class="li_wrap">
-      <div class="li_footer_top">
-        <div>
-          <div class="li_footer_brand">
-            <img src="images/li_logo.svg" alt="力之云站标">
-            <span>力之云健身科普</span>
-          </div>
-          <p>用科学解释训练，用耐心对待身体。<br>本站内容仅作科普参考，不替代专业医疗建议。</p>
-        </div>
-        <div>
-          <h4>内容</h4>
-          <div class="li_footer_links">
-            <a href="knowledge.html">健身科普</a>
-            <a href="exercises.html">动作库</a>
-            <a href="plans.html">训练计划</a>
-          </div>
-        </div>
-        <div>
-          <h4>关于</h4>
-          <div class="li_footer_links">
-            <a href="about.html">网站介绍</a>
-            <a href="about.html#li_message_board">留言反馈</a>
-          </div>
-        </div>
-        <div>
-          <h4>声明</h4>
-          <p>姓名：lzy<br>学号：527<br>课程：高级网页设计</p>
-        </div>
-      </div>
+      <p>力之云 · 用科学解释训练，用耐心对待身体。</p>
       <div class="li_footer_bottom">
-        <span>© 2026 力之云 · 健身运动科普</span>
-        <span>原生 HTML / CSS / JavaScript 构建</span>
+        <span>姓名：lzy · 学号：527</span>
+        <span>© 2026 力之云</span>
       </div>
     </div>
   </footer>

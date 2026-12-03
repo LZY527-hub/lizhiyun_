@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>训练工具 · 力之云</title>
+  <meta name="description" content="计算基础代谢与每日消耗，按目标、经验与器材生成一周训练计划。">
+  <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/li_style.css">
+  <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    .li_tools_panel[hidden],
+    .li_tools_result[hidden] {
+      display: none;
+    }
+
+    .li_tools_panel {
+      padding-top: 16px;
+    }
+
+    .li_tools_row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .li_tools_error {
+      display: none;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--li_danger);
+    }
+
+    .li_tools_error.li_show {
+      display: block;
+    }
+
+    .li_tools_result {
+      margin-top: 16px;
+    }
+
+    .li_tools_stat_wide {
+      grid-column: 1 / -1;
+    }
+
+    .li_tools_canvas_box {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--li_line);
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    #li_bmr_canvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+    }
+
+    .li_tools_actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .li_tools_actions .li_btn {
+      flex: 1;
+      min-width: 140px;
+      min-height: 40px;
+      font-size: 13.5px;
+    }
+
+    .li_ck_row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+    }
+
+    .li_ck_row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--li_ink_soft);
+    }
+
+    .li_ck_row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--li_accent_deep);
+    }
+
+    .li_tools_meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 4px;
+      font-size: 12.5px;
+      color: var(--li_ink_soft);
+    }
+
+    .li_tools_day {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid var(--li_line);
+      border-radius: 16px;
+      background: #ffffff;
+    }
+
+    .li_tools_day_head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .li_tools_day_head strong {
+      font-size: 16px;
+    }
+
+    .li_tools_ex {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--li_line);
+      font-size: 13.5px;
+    }
+
+    .li_tools_ex:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .li_tools_ex_name {
+      min-width: 0;
+    }
+
+    .li_tools_ex_name small {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--li_muted);
+    }
+
+    .li_tools_ex_set {
+      flex: none;
+      text-align: right;
+      color: var(--li_accent_deep);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .li_tools_ex_set i {
+      display: block;
+      margin-top: 2px;
+      font-style: normal;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--li_muted);
+    }
+
+    .li_ai_log {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .li_ai_msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--li_soft);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--li_ink_soft);
+    }
+
+    .li_ai_msg_sys {
+      background: rgba(168, 240, 74, 0.18);
+      color: #2f6b1c;
+    }
+  </style>
+</head>
+<body class="li_page" data-li-tab="profile">
+  <header class="li_header">
+    <div class="li_wrap li_header_inner">
+      <a class="li_header_back" href="profile.html" aria-label="返回我的">
+        <i class="li_iconfont li_icon_arrow_right" style="display:inline-block;transform:rotate(180deg)"></i>
+      </a>
+      <div class="li_brand">
+        <span>训练工具<small>TRAINING TOOLS</small></span>
+      </div>
+      <div class="li_header_actions">
+        <a class="li_icon_btn" href="index.html" aria-label="回到首页">
+          <i class="li_iconfont li_icon_bookmark"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="li_page_head">
+      <div class="li_wrap">
+        <div class="li_breadcrumb"><a href="index.html">首页</a> / 训练工具</div>
+        <h1>算清楚，再开练</h1>
+        <p>先估算每天该吃多少，再按目标、经验和手边器材拆出一周训练。结果只作参考，身体反馈更重要。</p>
+      </div>
+    </section>
+
+    <section class="li_section">
+      <div class="li_wrap">
+        <div class="li_tabs" role="tablist" aria-label="训练工具分类">
+          <button type="button" class="li_tab li_active" role="tab" aria-selected="true" id="li_tab_calorie" data-li-tools-tab="calorie">热量计算</button>
+          <button type="button" class="li_tab" role="tab" aria-selected="false" id="li_tab_plan" data-li-tools-tab="plan">计划生成</button>
+        </div>
+
+        <div class="li_tools_panel" id="li_panel_calorie" role="tabpanel" aria-labelledby="li_tab_calorie">
+          <form class="li_form" id="li_calorie_form" novalidate>
+            <div class="li_tools_row">
+              <div class="li_field">
+                <label for="li_calorie_gender">性别</label>
+                <select id="li_calorie_gender" name="gender">
+                  <option value="male">男</option>
+                  <option value="female">女</option>
+                </select>
+              </div>
+              <div class="li_field">
+                <label for="li_calorie_age">年龄（岁）</label>
+                <input id="li_calorie_age" name="age" type="number" inputmode="numeric" min="10" max="90" step="1" placeholder="例如 25">
+                <p class="li_tools_error" id="li_calorie_age_err">请输入 10-90 之间的年龄</p>
+              </div>
+            </div>
+
+            <div class="li_tools_row">
+              <div class="li_field">
+                <label for="li_calorie_height">身高（cm）</label>
+                <input id="li_calorie_height" name="height" type="number" inputmode="decimal" min="120" max="230" step="0.1" placeholder="例如 175">
+                <p class="li_tools_error" id="li_calorie_height_err">请输入 120-230 之间的身高</p>
+              </div>
+              <div class="li_field">
+                <label for="li_calorie_weight">体重（kg）</label>
+                <input id="li_calorie_weight" name="weight" type="number" inputmode="decimal" min="30" max="250" step="0.1" placeholder="例如 70">
+                <p class="li_tools_error" id="li_calorie_weight_err">请输入 30-250 之间的体重</p>
+              </div>
+            </div>
+
+            <div class="li_field">
+              <label for="li_calorie_activity">活动水平</label>
+              <select id="li_calorie_activity" name="activity">
+                <option value="1.2">久坐（几乎不运动）1.2</option>
+                <option value="1.375">轻度（每周 1-3 次）1.375</option>
+                <option value="1.55" selected>中度（每周 3-5 次）1.55</option>
+                <option value="1.725">高度（每周 6-7 次）1.725</option>
+              </select>
+            </div>
+
+            <div class="li_field">
+              <label for="li_calorie_goal">目标</label>
+              <select id="li_calorie_goal" name="goal">
+                <option value="loss">减脂</option>
+                <option value="maintain" selected>维持</option>
+                <option value="gain">增肌</option>
+              </select>
+            </div>
+
+            <button type="submit" class="li_btn li_btn_block">计算我的热量</button>
+            <p class="li_form_note">公式采用 Mifflin-St Jeor，结果是最接近的估算值，实际消耗会随肌肉量与日常活动波动。</p>
+          </form>
+
+          <div class="li_tools_result" id="li_calorie_result" hidden>
+            <div class="li_stat_grid">
+              <div class="li_stat_card">
+                <strong id="li_res_bmr">-</strong>
+                <span>基础代谢 BMR（千卡）</span>
+              </div>
+              <div class="li_stat_card">
+                <strong id="li_res_tdee">-</strong>
+                <span>每日总消耗 TDEE（千卡）</span>
+              </div>
+              <div class="li_stat_card li_tools_stat_wide">
+                <strong id="li_res_intake">-</strong>
+                <span>建议每日摄入区间（千卡）</span>
+              </div>
+            </div>
+
+            <div class="li_tools_canvas_box">
+              <canvas id="li_bmr_canvas" role="img" aria-label="基础代谢与每日总消耗对比图"></canvas>
+            </div>
+
+            <p class="li_form_note" id="li_calorie_note"></p>
+
+            <div class="li_tools_actions">
+              <button type="button" class="li_btn li_btn_outline" id="li_save_tdee">保存结果</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="li_tools_panel" id="li_panel_plan" role="tabpanel" aria-labelledby="li_tab_plan" hidden>
+          <form class="li_form" id="li_plan_form" novalidate>
+            <div class="li_tools_row">
+              <div class="li_field">
+                <label for="li_plan_goal">目标</label>
+                <select id="li_plan_goal" name="goal">
+                  <option value="loss">减脂</option>
+                  <option value="maintain" selected>维持</option>
+                  <option value="gain">增肌</option>
+                </select>
+              </div>
+              <div class="li_field">
+                <label for="li_plan_level">经验</label>
+                <select id="li_plan_level" name="level">
+                  <option value="beginner" selected>新手</option>
+                  <option value="advanced">进阶</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="li_field">
+              <label for="li_plan_days">每周可训练天数</label>
+              <select id="li_plan_days" name="days">
+                <option value="2">2 天</option>
+                <option value="3" selected>3 天</option>
+                <option value="4">4 天</option>
+                <option value="5">5 天</option>
+              </select>
+            </div>
+
+            <div class="li_field">
+              <label>可用器材（可多选）</label>
+              <div class="li_ck_row">
+                <label><input type="checkbox" name="li_equipment" value="徒手" checked> 徒手</label>
+                <label><input type="checkbox" name="li_equipment" value="哑铃"> 哑铃</label>
+                <label><input type="checkbox" name="li_equipment" value="健身房"> 健身房</label>
+              </div>
+              <p class="li_tools_error" id="li_plan_equipment_err">请至少选择一种可用器材</p>
+            </div>
+
+            <button type="submit" class="li_btn li_btn_block" id="li_plan_submit">生成一周计划</button>
+            <p class="li_form_note">动作来自本站动作库，按经验与器材筛选；同一组参数每次生成的结果一致，方便你照着执行。</p>
+          </form>
+
+          <div class="li_tools_result" id="li_plan_result" hidden>
+            <div class="li_tools_meta" id="li_plan_meta"></div>
+            <div id="li_plan_days"></div>
+
+            <div class="li_tools_actions">
+              <button type="button" class="li_btn li_btn_outline" id="li_save_plan">保存结果</button>
+              <button type="button" class="li_btn li_btn_outline" id="li_copy_plan">复制计划</button>
+              <button type="button" class="li_btn" id="li_ai_plan">让 AI 解释这份计划</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="li_footer">
+    <div class="li_wrap">
+      <div class="li_footer_top">
+        <div>
+          <div class="li_footer_brand">
+            <img src="images/li_logo.svg" alt="力之云站标">
+            <span>力之云健身科普</span>
+          </div>
+          <p>用科学解释训练，用耐心对待身体。<br>本站内容仅作科普参考，不替代专业医疗建议。</p>
+        </div>
+        <div>
+          <h4>内容</h4>
+          <div class="li_footer_links">
+            <a href="knowledge.html">健身科普</a>
+            <a href="exercises.html">动作库</a>
+            <a href="plans.html">训练计划</a>
+          </div>
+        </div>
+        <div>
+          <h4>关于</h4>
+          <div class="li_footer_links">
+            <a href="about.html">网站介绍</a>
+            <a href="about.html#li_message_board">留言反馈</a>
+          </div>
+        </div>
+        <div>
+          <h4>声明</h4>
+          <p>姓名：lzy<br>学号：527<br>课程：高级网页设计</p>
+        </div>
+      </div>
+      <div class="li_footer_bottom">
+        <span>© 2026 力之云 · 健身运动科普</span>
+        <span>原生 HTML / CSS / JavaScript 构建</span>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="li_drawer" id="li_ai_drawer" aria-hidden="true" aria-label="AI 计划解读">
+    <div class="li_drawer_head">
+      <h3>AI 计划解读</h3>
+      <button type="button" id="li_ai_close" aria-label="关闭">×</button>
+    </div>
+    <div class="li_drawer_body">
+      <p class="li_form_note">把当前计划交给 AI 助手，帮你解释动作安排与强度思路。回答仅作科普参考，不构成医疗建议。</p>
+      <div class="li_tools_meta" id="li_ai_summary"></div>
+      <div class="li_field">
+        <label for="li_ai_question">你想重点了解什么？</label>
+        <textarea id="li_ai_question" maxlength="200" placeholder="例如：为什么上肢日只有三个部位？减脂期组间休息为什么更短？"></textarea>
+      </div>
+      <button type="button" class="li_btn li_btn_block" id="li_ai_send">发送给 AI</button>
+      <div class="li_ai_log" id="li_ai_log"></div>
+    </div>
+  </aside>
+
+  <script src="js/li_api.js"></script>
+  <script src="js/li_common.js"></script>
+  <script src="js/li_algo.js"></script>
+  <script src="js/li_tools.js"></script>
+</body>
+</html>

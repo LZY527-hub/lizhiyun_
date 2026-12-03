@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>登录 · 力之云</title>
+  <meta name="description" content="登录力之云，收藏动作、记录训练计划，继续你的健身科普学习。">
+  <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/li_style.css">
+  <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    /* 登录页专属样式（li_ 前缀，不修改 li_style.css） */
+    body.li_auth_page {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      padding: 0 0 env(safe-area-inset-bottom);
+    }
+
+    .li_auth_main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 16px 36px;
+    }
+
+    .li_auth_card {
+      max-width: 420px;
+      padding: 26px 22px 24px;
+    }
+
+    .li_auth_form {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .li_auth_home {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .li_auth_home:active {
+      background: rgba(168, 240, 74, 0.18);
+    }
+
+    .li_auth_tip {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(79, 174, 46, 0.12);
+      color: #2f6b1c;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .li_auth_switch {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--li_muted);
+    }
+
+    .li_auth_switch a {
+      color: var(--li_accent_deep);
+      font-weight: 700;
+    }
+
+    .li_auth_back {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      margin-top: 12px;
+      border: 1px solid var(--li_line);
+      border-radius: 12px;
+      color: var(--li_ink_soft);
+      font-size: 13.5px;
+      transition: border-color 0.18s ease;
+    }
+
+    .li_auth_back:active {
+      border-color: var(--li_accent_deep);
+    }
+
+    .li_auth_note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #90a0ae;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="li_auth_page">
+  <header class="li_header">
+    <div class="li_wrap li_header_inner">
+      <a class="li_brand" href="index.html">
+        <img src="images/li_logo.svg" alt="力之云站标">
+        <span>力之云<small>FITNESS SCIENCE</small></span>
+      </a>
+      <div class="li_header_actions">
+        <a class="li_auth_home" href="index.html">返回首页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="li_auth_main">
+    <section class="li_auth_card">
+      <span class="li_eyebrow">Member Access</span>
+      <h1>欢迎回来</h1>
+      <p>登录后可以收藏动作、记录训练计划，也能在留言区继续提问。</p>
+
+      <div class="li_auth_tip" id="li_login_tip" hidden></div>
+
+      <form class="li_form li_auth_form" id="li_login_form" novalidate>
+        <div class="li_field">
+          <label for="li_login_username">用户名</label>
+          <input id="li_login_username" name="li_username" type="text" maxlength="16"
+                 autocomplete="username" placeholder="4-16 位字母、数字或下划线" required>
+        </div>
+
+        <div class="li_field">
+          <label for="li_login_password">密码</label>
+          <input id="li_login_password" name="li_password" type="password" maxlength="20"
+                 autocomplete="current-password" placeholder="请输入 6-20 位密码" required>
+        </div>
+
+        <div class="li_field">
+          <label for="li_login_captcha">图形验证码</label>
+          <div class="li_captcha_row">
+            <input id="li_login_captcha" name="li_captcha" type="text" maxlength="4"
+                   autocomplete="off" inputmode="text" placeholder="输入右侧 4 位验证码" required>
+            <canvas class="li_captcha_canvas" id="li_captcha_canvas" width="108" height="46"
+                    title="看不清？点击刷新验证码" aria-label="图形验证码，点击可刷新"
+                    role="img" tabindex="0"></canvas>
+          </div>
+        </div>
+
+        <div class="li_form_error" id="li_login_error" hidden></div>
+
+        <button class="li_btn li_btn_block" type="submit" id="li_login_submit">登录</button>
+      </form>
+
+      <div class="li_auth_switch">还没有账号？<a href="register.html">去注册</a></div>
+      <a class="li_auth_back" href="index.html">返回首页</a>
+      <div class="li_auth_note">登录即表示你同意本站以科普为目的的内容使用说明。</div>
+    </section>
+  </main>
+
+  <footer class="li_footer">
+    <div class="li_wrap">
+      <div class="li_footer_brand">
+        <img src="images/li_logo.svg" alt="力之云站标">
+        <span>力之云 · FITNESS SCIENCE</span>
+      </div>
+      <p>用科学解释训练，用耐心对待身体。登录后继续你的健身科普学习。</p>
+      <div class="li_footer_bottom">
+        <span>姓名：lzy · 学号：527</span>
+        <span>© 2026 力之云</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/li_api.js"></script>
+  <script src="js/li_common.js"></script>
+  <script src="js/li_login.js"></script>
+</body>
+</html>

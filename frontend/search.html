@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>搜索 · 力之云</title>
+  <meta name="description" content="搜索力之云的科普文章、标准动作与训练计划。">
+  <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/li_style.css">
+  <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    /* 搜索页专属样式（li_ 前缀，移动端优先） */
+    .li_header_title {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .li_back_icon {
+      transform: rotate(180deg);
+    }
+
+    .li_search_top {
+      padding-top: 16px;
+    }
+
+    .li_search_history {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--li_line);
+      border-radius: 16px;
+      background: var(--li_soft);
+    }
+
+    .li_history_head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--li_muted);
+    }
+
+    .li_history_clear {
+      font-size: 12px;
+      color: var(--li_accent_deep);
+      font-weight: 600;
+    }
+
+    .li_search_tabs {
+      margin-top: 16px;
+    }
+
+    .li_search_tabs [hidden],
+    .li_search_history[hidden] {
+      display: none !important;
+    }
+
+    .li_search_summary {
+      margin: 14px 0 2px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--li_muted);
+    }
+
+    .li_result_group {
+      margin-top: 18px;
+    }
+
+    .li_result_head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .li_result_head h2 {
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 800;
+    }
+
+    .li_result_head span {
+      font-size: 12px;
+      color: var(--li_muted);
+      white-space: nowrap;
+    }
+
+    .li_search_hint {
+      padding: 10px 0 0;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--li_muted);
+    }
+  </style>
+</head>
+<body class="li_page" data-li-tab="home">
+  <header class="li_header">
+    <div class="li_wrap li_header_inner">
+      <a class="li_header_back" href="javascript:history.back()" aria-label="返回上一页">
+        <i class="li_iconfont li_icon_arrow_right li_back_icon"></i>
+      </a>
+      <span class="li_header_title">搜索</span>
+      <a class="li_header_search" href="index.html" aria-label="返回首页">
+        <i class="li_iconfont li_icon_bookmark"></i>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="li_section li_search_top">
+      <div class="li_wrap">
+        <form class="li_search" id="li_search_form" role="search">
+          <input type="search" id="li_search_input" placeholder="搜索文章、动作或训练计划" aria-label="搜索关键词" autocomplete="off">
+          <button type="submit"><i class="li_iconfont li_icon_search"></i> 搜索</button>
+        </form>
+
+        <div class="li_search_history" id="li_search_history_box" hidden>
+          <div class="li_history_head">
+            <span>搜索历史</span>
+            <button type="button" class="li_history_clear" id="li_history_clear">清空</button>
+          </div>
+          <div class="li_chips" id="li_history_chips"></div>
+        </div>
+
+        <div class="li_tabs li_search_tabs" id="li_search_tabs" role="tablist" aria-label="搜索结果类型">
+          <button type="button" class="li_tab li_active" data-tab="all" role="tab">全部</button>
+          <button type="button" class="li_tab" data-tab="article" role="tab">文章</button>
+          <button type="button" class="li_tab" data-tab="exercise" role="tab">动作</button>
+          <button type="button" class="li_tab" data-tab="plan" role="tab">计划</button>
+        </div>
+
+        <div id="li_search_results"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="li_footer">
+    <div class="li_wrap">
+      <p>力之云 · 用科学解释训练，用耐心对待身体。</p>
+      <div class="li_footer_bottom">
+        <span>姓名：lzy · 学号：527</span>
+        <span>© 2026 力之云</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/li_api.js"></script>
+  <script src="js/li_common.js"></script>
+  <script src="js/li_search.js"></script>
+</body>
+</html>

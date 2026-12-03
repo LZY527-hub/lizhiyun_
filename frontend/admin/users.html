@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>用户管理 · 力之云管理后台</title>
+  <meta name="description" content="力之云管理后台用户管理：搜索、角色与状态筛选、分页、新增与编辑用户。">
+  <link rel="icon" href="../images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/li_style.css">
+  <link rel="stylesheet" href="../css/li_admin.css">
+  <style>
+    /* 用户管理页独特样式（li_ 前缀） */
+    .li_admin_search_input,
+    .li_admin_filter_select {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--li_line);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--li_ink);
+      font-size: 13px;
+    }
+
+    .li_admin_search_input {
+      width: 180px;
+      max-width: 44vw;
+    }
+
+    .li_admin_toolbar .li_admin_btn.li_primary {
+      margin-left: auto;
+    }
+
+    .li_admin_table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .li_admin_table .li_admin_cell_email {
+      min-width: 150px;
+      max-width: 220px;
+      white-space: normal;
+      line-height: 1.5;
+    }
+
+    .li_admin_row_actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .li_admin_badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--li_soft);
+      color: var(--li_muted);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .li_admin_badge.li_on {
+      background: rgba(168, 240, 74, 0.28);
+      color: #35701b;
+    }
+
+    .li_admin_badge.li_off {
+      background: rgba(194, 65, 12, 0.1);
+      color: var(--li_danger);
+    }
+
+    .li_admin_form_grid input.li_readonly {
+      background: var(--li_soft);
+      color: var(--li_muted);
+    }
+
+    .li_admin_form_note {
+      margin-top: 4px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--li_muted);
+    }
+
+    /* 弹层中的表单需要撑满并让正文可滚动 */
+    .li_admin_modal_panel form {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+  </style>
+</head>
+<body class="li_admin_page" data-li-no-tabbar="1">
+  <div id="li_admin_layout"></div>
+
+  <main class="li_admin_main">
+    <div class="li_admin_page_head">
+      <div>
+        <h1>用户管理</h1>
+        <p>维护用户资料、角色与启用状态，支持关键词搜索、角色与状态筛选。</p>
+      </div>
+    </div>
+
+    <section class="li_admin_card">
+      <form class="li_admin_toolbar" id="li_user_search_form">
+        <input type="search" class="li_admin_search_input" id="li_user_keyword" placeholder="搜索用户名、昵称或邮箱" aria-label="搜索用户">
+        <select class="li_admin_filter_select" id="li_user_filter_role" aria-label="按角色筛选">
+          <option value="">全部角色</option>
+          <option value="user">普通用户</option>
+          <option value="admin">管理员</option>
+        </select>
+        <select class="li_admin_filter_select" id="li_user_filter_status" aria-label="按状态筛选">
+          <option value="">全部状态</option>
+          <option value="1">正常</option>
+          <option value="0">禁用</option>
+        </select>
+        <button type="submit" class="li_admin_btn">搜索</button>
+        <button type="button" class="li_admin_btn li_primary" id="li_user_add">新增用户</button>
+      </form>
+
+      <div class="li_admin_table" id="li_user_table">
+        <div class="li_admin_empty">暂无数据</div>
+      </div>
+      <div id="li_user_pager"></div>
+    </section>
+  </main>
+
+  <!-- 新增 / 编辑用户弹层 -->
+  <div class="li_admin_modal" id="li_user_modal">
+    <div class="li_admin_modal_panel" role="dialog" aria-modal="true" aria-labelledby="li_user_modal_title">
+      <div class="li_admin_modal_head">
+        <h3 id="li_user_modal_title">新增用户</h3>
+        <button type="button" class="li_admin_modal_close" data-li-close aria-label="关闭">×</button>
+      </div>
+      <form id="li_user_form" novalidate>
+        <div class="li_admin_modal_body">
+          <div class="li_admin_form_grid">
+            <div class="li_field">
+              <label for="li_user_username">用户名 *</label>
+              <input type="text" id="li_user_username" maxlength="16" autocomplete="off" placeholder="4-16 位字母、数字或下划线">
+              <p class="li_admin_form_note" id="li_user_username_note">编辑时用户名不可修改</p>
+            </div>
+            <div class="li_field">
+              <label for="li_user_password">密码</label>
+              <input type="password" id="li_user_password" maxlength="20" autocomplete="new-password" placeholder="新增时必填，编辑留空不改">
+              <p class="li_admin_form_note">6-20 位，且同时包含字母和数字</p>
+            </div>
+            <div class="li_field">
+              <label for="li_user_nickname">昵称 *</label>
+              <input type="text" id="li_user_nickname" maxlength="20" placeholder="如：林夏">
+            </div>
+            <div class="li_field">
+              <label for="li_user_email">邮箱</label>
+              <input type="email" id="li_user_email" maxlength="80" placeholder="如：linxia@example.com">
+            </div>
+            <div class="li_field">
+              <label for="li_user_role">角色</label>
+              <select id="li_user_role">
+                <option value="user">普通用户</option>
+                <option value="admin">管理员</option>
+              </select>
+            </div>
+            <div class="li_field">
+              <label for="li_user_status">状态</label>
+              <select id="li_user_status">
+                <option value="1">正常</option>
+                <option value="0">禁用</option>
+              </select>
+            </div>
+          </div>
+          <div class="li_admin_form_error" id="li_user_form_error" role="alert"></div>
+        </div>
+        <div class="li_admin_modal_foot">
+          <button type="button" class="li_admin_btn" data-li-close>取消</button>
+          <button type="submit" class="li_admin_btn li_primary" id="li_user_submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/li_api.js"></script>
+  <script src="../js/li_common.js"></script>
+  <script src="./js/li_admin_common.js"></script>
+  <script src="./js/li_admin_users.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>我的 · 力之云</title>
+  <meta name="description" content="力之云个人中心：查看收藏、最近训练记录、训练工具与管理后台入口。">
+  <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/li_style.css">
+  <link rel="stylesheet" href="css/li_iconfont.css">
+  <style>
+    /* 「我的」页专属样式（li_ 前缀，移动端单列卡片） */
+    [hidden] {
+      display: none !important;
+    }
+
+    .li_profile_top {
+      padding-top: 0;
+      padding-bottom: 14px;
+    }
+
+    #li_favorites {
+      scroll-margin-top: calc(var(--li_header_h) + 8px);
+    }
+
+    .li_profile_card {
+      position: relative;
+      z-index: 2;
+      margin-top: -26px;
+      padding: 18px 16px;
+    }
+
+    .li_profile_head_card {
+      padding: 0;
+    }
+
+    .li_profile_meta {
+      min-width: 0;
+    }
+
+    .li_profile_meta h1 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      word-break: break-all;
+    }
+
+    .li_profile_meta p {
+      word-break: break-all;
+    }
+
+    .li_role_badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: rgba(168, 240, 74, 0.22);
+      color: #2f6b1c;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .li_role_badge_admin {
+      background: rgba(92, 225, 230, 0.18);
+      color: #0b5c60;
+    }
+
+    .li_guest_actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .li_guest_actions .li_btn {
+      flex: 1;
+    }
+
+    .li_profile_stats {
+      margin-top: 12px;
+    }
+
+    .li_profile_admin {
+      padding-top: 0;
+      padding-bottom: 14px;
+    }
+
+    .li_admin_link_block {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .li_admin_text {
+      min-width: 0;
+    }
+
+    .li_admin_url {
+      display: block;
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #2f6b1c;
+      font-size: 11px;
+      line-height: 1.6;
+      word-break: break-all;
+    }
+
+    .li_admin_link .li_btn {
+      min-height: 40px;
+      font-size: 13px;
+    }
+
+    .li_recent_grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .li_recent_card {
+      padding: 14px 16px;
+    }
+
+    .li_recent_card h3 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--li_muted);
+      letter-spacing: 0.4px;
+    }
+
+    .li_recent_main {
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--li_ink);
+    }
+
+    .li_recent_main b {
+      color: var(--li_accent_deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .li_recent_sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--li_muted);
+    }
+
+    .li_recent_placeholder p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--li_muted);
+    }
+
+    .li_fav_total {
+      flex: none;
+      font-size: 12px;
+      color: var(--li_muted);
+    }
+
+    .li_fav_list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .li_fav_item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--li_line);
+      border-radius: 14px;
+      background: #ffffff;
+      transition: background 0.18s ease, border-color 0.2s ease;
+    }
+
+    .li_fav_item:active {
+      background: var(--li_soft);
+      border-color: var(--li_accent);
+    }
+
+    .li_fav_text {
+      min-width: 0;
+    }
+
+    .li_fav_text strong {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--li_ink);
+    }
+
+    .li_fav_text small {
+      display: block;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--li_muted);
+    }
+
+    .li_fav_item .li_iconfont {
+      flex: none;
+      font-size: 13px;
+      color: var(--li_muted);
+    }
+
+    .li_menu_btn {
+      width: 100%;
+      text-align: left;
+    }
+
+    .li_menu_item .li_menu_arrow {
+      flex: none;
+      font-size: 13px;
+      color: var(--li_muted);
+    }
+
+    .li_menu_item.li_menu_danger .li_iconfont {
+      color: var(--li_danger);
+    }
+  </style>
+</head>
+<body class="li_page" data-li-tab="profile">
+  <header class="li_header">
+    <div class="li_wrap li_header_inner">
+      <a class="li_brand" href="index.html">
+        <img src="images/li_logo.svg" alt="力之云站标">
+        <span>力之云<small>FITNESS SCIENCE</small></span>
+      </a>
+      <div class="li_header_actions">
+        <a class="li_header_search" href="search.html" aria-label="搜索内容">
+          <i class="li_iconfont li_icon_search"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="li_page_head">
+      <div class="li_wrap">
+        <div class="li_breadcrumb"><a href="index.html">首页</a> / 我的</div>
+        <h1>我的</h1>
+        <p>收藏、训练记录与管理入口，都集中在这里。</p>
+      </div>
+    </section>
+
+    <!-- 用户卡片 / 访客卡片 -->
+    <section class="li_section li_profile_top">
+      <div class="li_wrap">
+        <div class="li_card li_profile_card" id="li_profile_card"></div>
+        <div class="li_stat_grid li_profile_stats" id="li_profile_stats" hidden>
+          <div class="li_stat_card">
+            <strong id="li_stat_article">0</strong>
+            <span>文章收藏</span>
+          </div>
+          <div class="li_stat_card">
+            <strong id="li_stat_exercise">0</strong>
+            <span>动作收藏</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 管理后台入口：对所有登录状态展示，权限由后台自行校验 -->
+    <section class="li_section li_profile_admin">
+      <div class="li_wrap">
+        <div class="li_admin_link li_admin_link_block">
+          <div class="li_admin_text">
+            <strong>管理后台</strong>
+            <small>管理员可管理文章、动作、计划、用户并查看数据仪表盘</small>
+            <code class="li_admin_url">http://localhost:9527/admin/index.html</code>
+          </div>
+          <a class="li_btn" href="admin/index.html" target="_blank" rel="noopener">进入管理后台</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最近训练记录 -->
+    <section class="li_section li_section_soft" id="li_recent_section" hidden>
+      <div class="li_wrap">
+        <div class="li_section_head">
+          <h2 class="li_section_title"><small>Local Records</small>最近训练</h2>
+          <a class="li_link_more" href="tools.html">去训练工具</a>
+        </div>
+        <div class="li_recent_grid" id="li_recent_grid"></div>
+      </div>
+    </section>
+
+    <!-- 我的收藏 -->
+    <section class="li_section" id="li_favorites" hidden>
+      <div class="li_wrap">
+        <div class="li_section_head">
+          <h2 class="li_section_title"><small>My Favorites</small>我的收藏</h2>
+          <span class="li_fav_total" id="li_fav_total">共 0 条</span>
+        </div>
+        <div class="li_tabs" role="tablist" aria-label="收藏类型">
+          <button class="li_tab li_active" type="button" role="tab" aria-selected="true" data-li-fav-tab="article">文章</button>
+          <button class="li_tab" type="button" role="tab" aria-selected="false" data-li-fav-tab="exercise">动作</button>
+        </div>
+        <div class="li_fav_list" id="li_fav_list"></div>
+      </div>
+    </section>
+
+    <!-- 功能菜单 -->
+    <section class="li_section">
+      <div class="li_wrap">
+        <div class="li_menu">
+          <a class="li_menu_item" href="#li_favorites" id="li_menu_fav">
+            <i class="li_iconfont li_icon_bookmark"></i>
+            <span>我的收藏</span>
+            <i class="li_iconfont li_icon_arrow_right li_menu_arrow"></i>
+          </a>
+          <a class="li_menu_item" href="tools.html">
+            <i class="li_iconfont li_icon_clock"></i>
+            <span>训练工具</span>
+            <i class="li_iconfont li_icon_arrow_right li_menu_arrow"></i>
+          </a>
+          <a class="li_menu_item" href="search.html">
+            <i class="li_iconfont li_icon_search"></i>
+            <span>全局搜索</span>
+            <i class="li_iconfont li_icon_arrow_right li_menu_arrow"></i>
+          </a>
+          <a class="li_menu_item" href="about.html">
+            <i class="li_iconfont li_icon_info"></i>
+            <span>关于我们</span>
+            <i class="li_iconfont li_icon_arrow_right li_menu_arrow"></i>
+          </a>
+          <a class="li_menu_item" href="admin/index.html" target="_blank" rel="noopener">
+            <i class="li_iconfont li_icon_more"></i>
+            <span>管理后台</span>
+            <i class="li_iconfont li_icon_arrow_right li_menu_arrow"></i>
+          </a>
+          <button class="li_menu_item li_menu_btn li_menu_danger" type="button" id="li_logout" hidden>
+            <i class="li_iconfont li_icon_warn"></i>
+            <span>退出登录</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="li_footer">
+    <div class="li_wrap">
+      <p>力之云 · 用科学解释训练，用耐心对待身体。</p>
+      <div class="li_footer_bottom">
+        <span>姓名：lzy · 学号：527</span>
+        <span>© 2026 力之云</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/li_api.js"></script>
+  <script src="js/li_common.js"></script>
+  <script src="js/li_profile.js"></script>
+</body>
+</html>
