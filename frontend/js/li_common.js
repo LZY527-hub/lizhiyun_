@@ -1,6 +1,6 @@
 /**
  * 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 公共工具：转义、格式化、登录态、底部 TabBar、抽屉、提示与页面壳初始化
+ * 公共工具：转义、格式化、登录态、PC 顶部导航、抽屉、提示与页面壳初始化
  */
 
 /* ============================================================
@@ -168,63 +168,70 @@ function li_get_category_image(li_category_id) {
 }
 
 /* ============================================================
- * 四、底部 TabBar
+ * 四、PC 顶部导航
  * ============================================================ */
-const LI_TABBAR_ITEMS = [
-  { li_tab: 'home', li_label: '首页', li_href: 'index.html', li_icon: 'li_icon_bookmark' },
-  { li_tab: 'exercise', li_label: '动作', li_href: 'exercises.html', li_icon: 'li_icon_more' },
-  { li_tab: 'knowledge', li_label: '科普', li_href: 'knowledge.html', li_icon: 'li_icon_info' },
-  { li_tab: 'profile', li_label: '我的', li_href: 'profile.html', li_icon: 'li_icon_user' }
+const LI_NAV_ITEMS = [
+  { li_key: 'home', li_label: '首页', li_href: 'index.html' },
+  { li_key: 'knowledge', li_label: '健身科普', li_href: 'knowledge.html' },
+  { li_key: 'exercise', li_label: '动作库', li_href: 'exercises.html' },
+  { li_key: 'plan', li_label: '训练计划', li_href: 'plans.html' },
+  { li_key: 'tools', li_label: '训练工具', li_href: 'tools.html' },
+  { li_key: 'about', li_label: '关于我们', li_href: 'about.html' }
 ];
 
-const LI_TAB_FILENAME_MAP = {
+const LI_NAV_FILENAME_MAP = {
   'index.html': 'home',
   'home.html': 'home',
-  'exercises.html': 'exercise',
-  'exercise-detail.html': 'exercise',
   'knowledge.html': 'knowledge',
   'knowledge-detail.html': 'knowledge',
-  'profile.html': 'profile',
-  'mine.html': 'profile',
-  'login.html': 'profile',
-  'register.html': 'profile'
+  'search.html': 'knowledge',
+  'exercises.html': 'exercise',
+  'exercise-detail.html': 'exercise',
+  'plans.html': 'plan',
+  'tools.html': 'tools',
+  'about.html': 'about'
 };
 
-function li_infer_tab() {
+function li_infer_nav_key() {
   const li_file = window.location.pathname.replace(/^.*\//, '') || 'index.html';
-  return LI_TAB_FILENAME_MAP[li_file] || '';
+  return LI_NAV_FILENAME_MAP[li_file] || '';
 }
 
 /**
- * 页面没有写 TabBar 时自动注入，保证移动端始终有底部导航
+ * 统一补全品牌与横向导航：内页原本只有返回键与标题，桌面端改为品牌 + 主导航
  */
-function li_build_tabbar() {
-  if (document.querySelector('.li_tabbar')) return;
-  if (document.body.classList.contains('li_auth_page')) return;
+function li_build_nav() {
   if (document.body.classList.contains('li_admin_page')) return;
-  if (document.body.dataset.liNoTabbar === '1') return;
-  if (/(^|\/)admin(\/|$)|login\.html$|register\.html$/.test(window.location.pathname)) return;
+  if (document.body.classList.contains('li_auth_page')) return;
 
+  const li_header_inner = document.querySelector('.li_header_inner');
+  if (!li_header_inner || li_header_inner.querySelector('.li_nav')) return;
+
+  const li_brand = li_header_inner.querySelector('.li_brand');
+  const li_brand_anchor = document.createElement('a');
+  li_brand_anchor.className = 'li_brand';
+  li_brand_anchor.href = 'index.html';
+  li_brand_anchor.innerHTML = '<img src="images/li_logo.svg" alt="力之云站标"><span>力之云<small>FITNESS SCIENCE</small></span>';
+
+  if (!li_brand) {
+    li_header_inner.insertBefore(li_brand_anchor, li_header_inner.firstChild);
+  } else if (!li_brand.querySelector('img')) {
+    li_brand.replaceWith(li_brand_anchor);
+  }
+
+  const li_key = li_infer_nav_key();
   const li_nav = document.createElement('nav');
-  li_nav.className = 'li_tabbar';
-  li_nav.setAttribute('aria-label', '底部导航');
-  li_nav.innerHTML = LI_TABBAR_ITEMS.map((li_item) => `
-    <a class="li_tabbar_item" href="${li_item.li_href}" data-li-tab="${li_item.li_tab}">
-      <i class="li_iconfont ${li_item.li_icon}"></i>
-      <span>${li_item.li_label}</span>
-    </a>`).join('');
-  document.body.appendChild(li_nav);
-}
+  li_nav.className = 'li_nav';
+  li_nav.setAttribute('aria-label', '主导航');
+  li_nav.innerHTML = LI_NAV_ITEMS.map((li_item) => `
+    <a class="li_nav_link ${li_item.li_key === li_key ? 'li_active' : ''}" href="${li_item.li_href}">${li_item.li_label}</a>`).join('');
 
-function li_set_active_tabbar() {
-  const li_current = document.body.dataset.liTab || li_infer_tab();
-  document.querySelectorAll('.li_tabbar_item').forEach((li_item) => {
-    li_item.classList.toggle('li_active', Boolean(li_current) && li_item.dataset.liTab === li_current);
-  });
+  const li_actions = li_header_inner.querySelector('.li_header_actions');
+  li_header_inner.insertBefore(li_nav, li_actions || null);
 }
 
 /* ============================================================
- * 五、抽屉与旧导航
+ * 五、抽屉
  * ============================================================ */
 function li_ensure_drawer_mask() {
   let li_mask = document.querySelector('.li_drawer_mask');
@@ -259,41 +266,9 @@ function li_close_drawer(li_target) {
   document.body.style.overflow = '';
 }
 
-/**
- * 旧版顶部导航：移动端折叠菜单开关
- */
-function li_init_nav() {
-  const li_toggle = document.querySelector('.li_nav_toggle');
-  const li_nav = document.querySelector('.li_nav');
-  if (!li_toggle || !li_nav) return;
-
-  const li_close = () => {
-    li_nav.classList.remove('li_nav_open');
-    li_toggle.classList.remove('li_open');
-    li_toggle.setAttribute('aria-label', '打开导航');
-  };
-
-  li_toggle.addEventListener('click', (li_event) => {
-    li_event.stopPropagation();
-    const li_open = li_nav.classList.toggle('li_nav_open');
-    li_toggle.classList.toggle('li_open', li_open);
-    li_toggle.setAttribute('aria-label', li_open ? '关闭导航' : '打开导航');
-  });
-
-  li_nav.querySelectorAll('a').forEach((li_link) => {
-    li_link.addEventListener('click', li_close);
-  });
-
-  document.addEventListener('click', (li_event) => {
-    if (!li_nav.classList.contains('li_nav_open')) return;
-    if (!li_nav.contains(li_event.target) && !li_toggle.contains(li_event.target)) li_close();
-  });
-}
-
 /* ============================================================
  * 六、滚动视觉与入场动画
- * ============================================================ */
-function li_init_back_top(li_header) {
+ * ============================================================ */function li_init_back_top(li_header) {
   let li_button = document.querySelector('.li_back_top');
   if (!li_button) {
     li_button = document.createElement('button');
@@ -350,9 +325,7 @@ function li_init_reveal() {
  * 七、页面壳初始化
  * ============================================================ */
 function li_init_shell() {
-  li_build_tabbar();
-  li_set_active_tabbar();
-  li_init_nav();
+  li_build_nav();
   li_init_back_top(document.querySelector('.li_header'));
   li_init_reveal();
 
