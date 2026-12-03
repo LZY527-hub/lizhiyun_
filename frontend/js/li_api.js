@@ -2,7 +2,22 @@
  * 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 接口请求封装：统一处理 token、code / msg / data 与登录失效
  */
-const LI_API_BASE = '/api';
+/**
+ * 接口基址：页面由后端（9527 端口）托管时使用相对路径；
+ * 直接双击 HTML 或用其他静态服务器预览时，回退到本机 9527 后端
+ */
+const LI_API_PORT = '9527';
+
+const LI_API_BASE = (function () {
+  const li_port = window.location.port;
+  const li_is_backend = li_port === LI_API_PORT;
+  const li_is_static_preview = window.location.protocol === 'file:'
+    || (li_port !== '' && !li_is_backend);
+  if (!li_is_backend && li_is_static_preview) {
+    return `http://${window.location.hostname || 'localhost'}:${LI_API_PORT}/api`;
+  }
+  return '/api';
+})();
 
 /**
  * 登录失效：清理本地登录态，并跳转登录页（登录/注册页自身不跳转）
