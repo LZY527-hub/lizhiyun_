@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="力之云健身科普站标">
+  <rect width="64" height="64" rx="16" fill="#0f1a12"/>
+  <g stroke="#a8f04a" stroke-width="6" stroke-linecap="round">
+    <line x1="18" y1="24" x2="18" y2="40"/>
+    <line x1="46" y1="24" x2="46" y2="40"/>
+    <line x1="10" y1="28" x2="10" y2="36"/>
+    <line x1="54" y1="28" x2="54" y2="36"/>
+    <line x1="22" y1="32" x2="42" y2="32"/>
+  </g>
+</svg>

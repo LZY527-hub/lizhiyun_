@@ -1,0 +1,36 @@
+/**
+ * 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 本地 iconfont 图标样式：字体文件位于 frontend/fonts/，不依赖任何 CDN
+ */
+@font-face {
+  font-family: "li_iconfont";
+  src: url("../fonts/li_iconfont.woff") format("woff"),
+    url("../fonts/li_iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.li_iconfont {
+  font-family: "li_iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: -2px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.li_icon_search::before { content: "\e645"; }
+.li_icon_clock::before { content: "\e64d"; }
+.li_icon_user::before { content: "\e637"; }
+.li_icon_mail::before { content: "\e603"; }
+.li_icon_arrow_right::before { content: "\e609"; }
+.li_icon_arrow_down::before { content: "\e605"; }
+.li_icon_info::before { content: "\e602"; }
+.li_icon_warn::before { content: "\e601"; }
+.li_icon_feedback::before { content: "\e672"; }
+.li_icon_bookmark::before { content: "\e638"; }
+.li_icon_more::before { content: "\e649"; }
+.li_icon_top::before { content: "\e619"; }

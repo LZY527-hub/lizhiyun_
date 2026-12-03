@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我们 · 力之云</title>
+  <meta name="description" content="力之云健身科普网站的定位、内容原则与留言反馈。">
+  <link rel="icon" href="images/li_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/li_style.css">
+  <link rel="stylesheet" href="css/li_iconfont.css">
+</head>
+<body class="li_page">
+  <header class="li_header">
+    <div class="li_wrap li_header_inner">
+      <a class="li_brand" href="index.html">
+        <img src="images/li_logo.svg" alt="力之云站标">
+        <span>力之云<small>FITNESS SCIENCE</small></span>
+      </a>
+      <button class="li_nav_toggle" type="button" aria-label="打开导航"><i></i></button>
+      <nav class="li_nav">
+        <a class="li_nav_link" href="index.html">首页</a>
+        <a class="li_nav_link" href="knowledge.html">健身科普</a>
+        <a class="li_nav_link" href="exercises.html">动作库</a>
+        <a class="li_nav_link" href="plans.html">训练计划</a>
+        <a class="li_nav_link li_active" href="about.html">关于我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="li_page_head">
+      <div class="li_wrap">
+        <div class="li_breadcrumb"><a href="index.html">首页</a> / 关于我们</div>
+        <h1>关于力之云</h1>
+        <p>一个由学生维护的健身科普网站：不制造焦虑，不承诺速成，只把可靠的运动常识讲明白。</p>
+      </div>
+    </section>
+
+    <section class="li_section">
+      <div class="li_wrap">
+        <div class="li_about_grid">
+          <div>
+            <span class="li_eyebrow" style="color:#4fae2e">Why We Build</span>
+            <h2 class="li_section_title">为什么做这个网站</h2>
+            <p class="li_section_desc" style="margin-top:16px">健身信息并不稀缺，稀缺的是能被普通人读懂、并且可以执行的内容。短视频里的“一个月练出腹肌”往往忽略了训练基础、饮食结构和恢复条件。</p>
+            <p class="li_section_desc" style="margin-top:14px">力之云把内容拆成三个层次：先理解原理，再确认动作，最后照计划执行。三个层次互相链接，读完之后能直接开始练。</p>
+            <div class="li_value_grid">
+              <div class="li_value">
+                <span class="li_value_num">01</span>
+                <h3>有依据</h3>
+                <p>结论尽量来自运动科学共识，不引用无法验证的偏方。</p>
+              </div>
+              <div class="li_value">
+                <span class="li_value_num">02</span>
+                <h3>可执行</h3>
+                <p>每个建议都对应具体动作、次数或每周安排。</p>
+              </div>
+              <div class="li_value">
+                <span class="li_value_num">03</span>
+                <h3>不夸大</h3>
+                <p>明确边界，涉及伤病时建议寻求专业医疗帮助。</p>
+              </div>
+            </div>
+          </div>
+          <div class="li_aside_card">
+            <h4>网站数据</h4>
+            <ul class="li_fact_list" id="li_about_stats">
+              <li><span>科普文章</span><b>--</b></li>
+              <li><span>标准动作</span><b>--</b></li>
+              <li><span>训练计划</span><b>--</b></li>
+              <li><span>累计阅读</span><b>--</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="li_section li_section_soft" id="li_message_board">
+      <div class="li_wrap">
+        <div class="li_section_head">
+          <h2 class="li_section_title"><small>Message Board</small>留言板</h2>
+          <p class="li_section_desc">训练中的疑问、想看的话题都可以写在这里，留言会保存到数据库。</p>
+        </div>
+        <div class="li_form_wrap">
+          <form class="li_form" id="li_message_form">
+            <div class="li_field">
+              <label for="li_name">昵称</label>
+              <input id="li_name" name="li_name" type="text" maxlength="30" placeholder="怎么称呼你" required>
+            </div>
+            <div class="li_field">
+              <label for="li_contact">联系方式（选填）</label>
+              <input id="li_contact" name="li_contact" type="text" maxlength="60" placeholder="邮箱或微信">
+            </div>
+            <div class="li_field">
+              <label for="li_content">留言内容</label>
+              <textarea id="li_content" name="li_content" rows="5" maxlength="500" placeholder="写下你的问题或建议" required></textarea>
+            </div>
+            <button class="li_btn" type="submit">提交留言</button>
+            <p class="li_form_note" id="li_form_note">提交后会立即显示在右侧最新留言中。</p>
+          </form>
+          <div>
+            <h3 style="font-size:17px;margin-bottom:6px">最新留言</h3>
+            <p class="li_form_note">仅展示最近 6 条，联系方式不会公开。</p>
+            <div class="li_msg_list" id="li_message_list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="li_footer">
+    <div class="li_wrap">
+      <div class="li_footer_top">
+        <div>
+          <div class="li_footer_brand">
+            <img src="images/li_logo.svg" alt="力之云站标">
+            <span>力之云健身科普</span>
+          </div>
+          <p>用科学解释训练，用耐心对待身体。<br>本站内容仅作科普参考，不替代专业医疗建议。</p>
+        </div>
+        <div>
+          <h4>内容</h4>
+          <div class="li_footer_links">
+            <a href="knowledge.html">健身科普</a>
+            <a href="exercises.html">动作库</a>
+            <a href="plans.html">训练计划</a>
+          </div>
+        </div>
+        <div>
+          <h4>关于</h4>
+          <div class="li_footer_links">
+            <a href="about.html">网站介绍</a>
+            <a href="about.html#li_message_board">留言反馈</a>
+          </div>
+        </div>
+        <div>
+          <h4>声明</h4>
+          <p>姓名：lzy<br>学号：527<br>课程：高级网页设计</p>
+        </div>
+      </div>
+      <div class="li_footer_bottom">
+        <span>© 2026 力之云 · 健身运动科普</span>
+        <span>原生 HTML / CSS / JavaScript 构建</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/li_api.js"></script>
+  <script src="js/li_common.js"></script>
+  <script src="js/li_about.js"></script>
+</body>
+</html>
