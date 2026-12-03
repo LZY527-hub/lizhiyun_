@@ -9,6 +9,11 @@ const li_exercise_controller = require('../controllers/li_exercise_controller');
 const li_plan_controller = require('../controllers/li_plan_controller');
 const li_message_controller = require('../controllers/li_message_controller');
 const li_stats_controller = require('../controllers/li_stats_controller');
+const li_auth_controller = require('../controllers/li_auth_controller');
+const li_favorite_controller = require('../controllers/li_favorite_controller');
+const li_llm_controller = require('../controllers/li_llm_controller');
+const li_admin_router = require('./li_admin_router');
+const { li_auth_required } = require('../middleware/li_auth');
 const { li_success } = require('../utils/li_response');
 
 const li_router = express.Router();
@@ -32,5 +37,18 @@ li_router.get('/messages', li_message_controller.li_get_messages);
 li_router.post('/messages', li_message_controller.li_post_message);
 
 li_router.get('/stats', li_stats_controller.li_get_stats);
+
+li_router.post('/auth/register', li_auth_controller.li_register);
+li_router.post('/auth/login', li_auth_controller.li_login);
+li_router.get('/auth/me', li_auth_required, li_auth_controller.li_me);
+
+li_router.get('/favorites/check', li_auth_required, li_favorite_controller.li_check_favorite);
+li_router.get('/favorites', li_auth_required, li_favorite_controller.li_get_favorites);
+li_router.post('/favorites', li_auth_required, li_favorite_controller.li_add_favorite);
+li_router.delete('/favorites/:type/:id', li_auth_required, li_favorite_controller.li_remove_favorite);
+
+li_router.use('/admin', li_admin_router);
+
+li_router.post('/llm/ask', li_llm_controller.li_ask);
 
 module.exports = li_router;

@@ -160,3 +160,95 @@ INSERT INTO li_message (li_id, li_name, li_contact, li_content, li_created_at) V
 (8, '雨桐', 'yutong@example.com', '建议增加训练动作的视频演示，文字看不太懂发力顺序。', '2026-11-02 09:35:00');
 
 ```
+
+## 2026-12-03 扩展用户与收藏、LLM 日志表
+
+> 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+> 说明：新增 li_user（用户）、li_favorite（用户收藏）、li_llm_log（LLM 问答日志）三张表，不改动已有 5 张表。
+> 密码使用 bcryptjs 生成哈希（saltRounds=10），以下哈希对应明文测试密码 `lzy123456`。
+
+```sql
+-- 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-- 扩展表：用户、收藏、LLM 问答日志（健身运动科普网站三级项目）
+USE li_fitness;
+
+DROP TABLE IF EXISTS li_llm_log;
+DROP TABLE IF EXISTS li_favorite;
+DROP TABLE IF EXISTS li_user;
+
+CREATE TABLE li_user (
+  li_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户主键',
+  li_username VARCHAR(30) NOT NULL COMMENT '登录名',
+  li_password VARCHAR(100) NOT NULL COMMENT '密码（bcrypt 哈希）',
+  li_nickname VARCHAR(30) NOT NULL COMMENT '昵称',
+  li_avatar VARCHAR(120) NOT NULL DEFAULT '' COMMENT '头像地址',
+  li_email VARCHAR(80) NOT NULL DEFAULT '' COMMENT '邮箱',
+  li_role ENUM('user','admin') NOT NULL DEFAULT 'user' COMMENT '角色：admin 管理员 user 普通用户',
+  li_status TINYINT NOT NULL DEFAULT 1 COMMENT '状态：1 正常 0 禁用',
+  li_last_login DATETIME NULL COMMENT '最后登录时间',
+  li_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  PRIMARY KEY (li_id),
+  UNIQUE KEY uk_li_username (li_username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户表';
+
+CREATE TABLE li_favorite (
+  li_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '收藏主键',
+  li_user_id INT UNSIGNED NOT NULL COMMENT '用户 id',
+  li_target_type ENUM('article','exercise') NOT NULL COMMENT '收藏目标类型：article 文章 exercise 动作',
+  li_target_id INT UNSIGNED NOT NULL COMMENT '目标 id',
+  li_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
+  PRIMARY KEY (li_id),
+  UNIQUE KEY uk_li_user_target (li_user_id, li_target_type, li_target_id),
+  KEY idx_li_user (li_user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户收藏表';
+
+CREATE TABLE li_llm_log (
+  li_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '日志主键',
+  li_user_id INT UNSIGNED NULL COMMENT '提问用户 id，未登录为空',
+  li_scene VARCHAR(30) NOT NULL COMMENT '场景：article/exercise/plan',
+  li_context_title VARCHAR(120) NOT NULL DEFAULT '' COMMENT '上下文标题',
+  li_question VARCHAR(500) NOT NULL COMMENT '用户问题',
+  li_answer TEXT NOT NULL COMMENT '模型回答',
+  li_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '提问时间',
+  PRIMARY KEY (li_id),
+  KEY idx_li_created (li_created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='LLM 问答日志表';
+
+INSERT INTO li_user (li_id, li_username, li_password, li_nickname, li_avatar, li_email, li_role, li_status, li_last_login, li_created_at) VALUES
+(1, 'li_admin', '$2b$10$yv7UchF/71TemSSSJYHP4.xSw.qsc012Qv3nGuPfmkQ1.0nM3WPPS', '力之云管理员', '', 'admin@lizhiyun.cn', 'admin', 1, '2026-12-03 09:12:00', '2026-09-01 10:00:00'),
+(2, 'lin_xia', '$2b$10$yv7UchF/71TemSSSJYHP4.xSw.qsc012Qv3nGuPfmkQ1.0nM3WPPS', '林夏', '', 'linxia@example.com', 'user', 1, '2026-12-02 21:35:00', '2026-09-05 14:20:00'),
+(3, 'wang_yu', '$2b$10$yv7UchF/71TemSSSJYHP4.xSw.qsc012Qv3nGuPfmkQ1.0nM3WPPS', '王宇', '', 'wangyu@example.com', 'user', 1, '2026-12-01 07:48:00', '2026-09-12 19:10:00'),
+(4, 'chen_mo', '$2b$10$yv7UchF/71TemSSSJYHP4.xSw.qsc012Qv3nGuPfmkQ1.0nM3WPPS', '陈默', '', 'chenmo@example.com', 'user', 1, '2026-11-30 12:26:00', '2026-09-20 08:45:00'),
+(5, 'zhao_lan', '$2b$10$yv7UchF/71TemSSSJYHP4.xSw.qsc012Qv3nGuPfmkQ1.0nM3WPPS', '赵岚', '', 'zhaolan@example.com', 'user', 1, '2026-11-29 20:03:00', '2026-10-02 21:15:00'),
+(6, 'liu_qi', '$2b$10$yv7UchF/71TemSSSJYHP4.xSw.qsc012Qv3nGuPfmkQ1.0nM3WPPS', '刘琦', '', 'liuqi@example.com', 'user', 1, '2026-11-28 18:40:00', '2026-10-11 17:30:00'),
+(7, 'sun_he', '$2b$10$yv7UchF/71TemSSSJYHP4.xSw.qsc012Qv3nGuPfmkQ1.0nM3WPPS', '孙禾', '', 'sunhe@example.com', 'user', 1, '2026-11-26 06:55:00', '2026-10-18 09:05:00'),
+(8, 'zhou_an', '$2b$10$yv7UchF/71TemSSSJYHP4.xSw.qsc012Qv3nGuPfmkQ1.0nM3WPPS', '周安', '', 'zhouan@example.com', 'user', 0, '2026-11-20 22:18:00', '2026-10-26 11:40:00');
+
+INSERT INTO li_favorite (li_id, li_user_id, li_target_type, li_target_id, li_created_at) VALUES
+(1, 2, 'article', 1, '2026-11-20 08:15:00'),
+(2, 3, 'article', 2, '2026-11-21 21:40:00'),
+(3, 4, 'exercise', 1, '2026-11-22 19:05:00'),
+(4, 5, 'article', 3, '2026-11-24 12:30:00'),
+(5, 6, 'exercise', 5, '2026-11-25 07:50:00'),
+(6, 7, 'article', 4, '2026-11-27 16:20:00'),
+(7, 1, 'exercise', 9, '2026-11-29 10:10:00'),
+(8, 3, 'article', 5, '2026-12-01 22:05:00');
+
+INSERT INTO li_llm_log (li_id, li_user_id, li_scene, li_context_title, li_question, li_answer, li_created_at) VALUES
+(1, 2, 'exercise', '徒手深蹲', '深蹲时膝盖总是往内扣，怎么纠正？', '膝盖内扣通常是臀中肌力量不足加上足弓塌陷造成的。先降低重量和蹲的深度，把注意力放在膝盖与脚尖同向；平时加入侧卧抬腿、蚌式开合和弹力带侧向行走，每周两到三次。如果单腿下蹲时仍然内扣，可以先做箱式深蹲，用较慢的速度建立控制，再逐步加深幅度。', '2026-11-27 09:20:00'),
+(2, 3, 'article', '运动后三十分钟是黄金窗口吗', '练完马上吃一根香蕉有用吗？', '有用，但不要把它当成必须完成的仪式。训练后两小时内补充二十到四十克蛋白质，再搭配四十到六十克碳水，比较有利于恢复，香蕉正好提供快速碳水。如果训练前刚吃过正餐，按正常节奏吃下一餐同样可以，全天蛋白质总量比进食时机更重要。', '2026-11-27 20:45:00'),
+(3, 4, 'plan', '减脂 HIIT 四周计划', '体重卡住两周不动了，是平台期吗？', '两周体重不变不一定就是平台期，先看腰围和训练表现是否仍在改善。常见原因是热量缺口随着体重下降而变小，以及日常活动量不自觉减少。建议把每日摄入下调一百到两百千卡，同时增加三千到五千步的日常步行，并保证每周两次力量训练，避免只靠有氧把肌肉一起减掉。', '2026-11-28 12:10:00'),
+(4, 5, 'article', '减脂期为什么要吃够蛋白质', '我六十公斤，每天需要吃多少蛋白质？', '按规律力量训练者每公斤体重一点六到二点零克计算，你每天大约需要九十六到一百二十克蛋白质。平均分到三餐，每餐三十克左右最理想，例如一百克鸡胸肉约含二十三克，两个鸡蛋约十二克，一杯牛奶约八克。不需要一次吃很多，分散摄入的吸收利用率更好。', '2026-11-29 08:30:00'),
+(5, NULL, 'article', '久坐人群的十分钟肩颈放松', '肩颈一直酸痛，还能做力量训练吗？', '可以先做，但要避开引起疼痛的动作。肩颈酸痛多与胸椎僵硬、肩胛前倾有关，建议先做胸椎旋转和墙面天使恢复活动度，再从俯身 Y 字伸展、弹力带划船等低负荷背部激活动作开始。训练中如果出现手臂麻木或放射痛，说明可能涉及神经受压，应停止训练并就医评估。', '2026-11-30 14:05:00'),
+(6, 6, 'exercise', '交替弓步蹲', '跑步时膝盖外侧疼，还能继续跑吗？', '先减少跑量而不是完全停跑，把每周跑量增幅控制在百分之十以内。膝盖外侧疼痛多见于髂胫束摩擦，处理重点是加强臀中肌，可以做侧卧抬腿、蚌式开合，同时用泡沫轴放松大腿外侧。如果疼痛持续超过两周、出现肿胀或关节卡顿，应尽快就医。', '2026-12-01 19:15:00'),
+(7, 7, 'exercise', '徒手深蹲', '深蹲到底时脚跟总是离地，是什么原因？', '多数是踝关节背屈活动度不足，也可能是重心过于靠前。先做靠墙小腿拉伸，每次三十秒、每侧三组；训练时可以在脚跟下垫一块薄杠铃片，帮助找到重心，再逐步降低垫高高度。同时提醒自己全脚掌踩实、脚趾抓地，避免只用前脚掌支撑。', '2026-12-02 10:00:00'),
+(8, 2, 'plan', '女性翘臀塑形计划', '生理期这几天训练要怎么安排？', '经期反应轻微时可以继续训练，但把强度降到平时的六到七成，避开大重量深蹲和跳跃类动作，改为臀桥、蚌式开合、拉伸和散步。如果痛经明显或经量较大，休息两三天不会影响训练成果，恢复后从低强度重新开始即可。整个周期内保持蛋白质和铁元素摄入，比强行完成计划更重要。', '2026-12-03 08:05:00');
+
+```
+
+**测试账号（仅测试环境，密码统一为 `lzy123456`）**
+
+- 管理员：`li_admin`
+- 普通用户：`lin_xia`、`wang_yu`、`chen_mo`、`zhao_lan`、`liu_qi`、`sun_he`
+- 禁用账号：`zhou_an`（li_status = 0，用于验证登录拦截）
+
