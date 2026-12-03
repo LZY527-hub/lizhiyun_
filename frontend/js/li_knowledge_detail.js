@@ -25,7 +25,7 @@ function li_render_article(li_detail, li_related) {
   document.getElementById('li_detail_title').textContent = li_detail.li_title;
 
   const li_cover = document.getElementById('li_detail_cover');
-  li_cover.innerHTML = `<img src="${li_get_category_image(li_detail.li_category_id)}" alt="${li_escape_html(li_detail.li_title)}">`;
+  li_cover.innerHTML = `<img src="${li_get_article_image(li_detail.li_id, li_detail.li_category_id)}" alt="${li_escape_html(li_detail.li_title)}">`;
   li_cover.hidden = false;
 
   document.getElementById('li_article_info').innerHTML = `

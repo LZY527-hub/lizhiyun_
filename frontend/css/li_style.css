@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 姓名：lzy | 学号：527 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  * 健身运动科普网站全站样式（原生 CSS，无第三方库）
  * 设计方向：移动端优先的健身 App 风格，深墨绿底 + 荧光绿点缀
@@ -62,7 +62,15 @@ body.li_app {
   max-width: var(--li_max);
   min-height: 100vh;
   margin: 0 auto;
-  background: #fbfdf9;
+  /* 全站底色：浅色木地板纹理图 + 半透明白色蒙层，保证正文对比度 */
+  background-color: #f7f4ee;
+  background-image:
+    linear-gradient(180deg, rgba(251, 253, 249, 0.62) 0%, rgba(245, 248, 241, 0.7) 100%),
+    url('../images/li_bg_wood.jpg');
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   padding-bottom: calc(76px + env(safe-area-inset-bottom));
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02);
 }
@@ -1893,7 +1901,7 @@ ol {
 .li_back_top {
   position: fixed;
   right: max(16px, calc((100vw - var(--li_max)) / 2 + 16px));
-  bottom: calc(84px + env(safe-area-inset-bottom));
+  bottom: calc(158px + env(safe-area-inset-bottom));
   z-index: 70;
   width: 44px;
   height: 44px;
@@ -2015,19 +2023,53 @@ ol {
 .li_fab {
   position: fixed;
   right: max(16px, calc((100vw - var(--li_max)) / 2 + 16px));
-  bottom: calc(142px + env(safe-area-inset-bottom));
+  bottom: calc(88px + env(safe-area-inset-bottom));
   z-index: 70;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
+  height: 46px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
   background: var(--li_grad);
   color: #0d1512;
-  font-size: 20px;
+  font-size: 13px;
   font-weight: 800;
-  box-shadow: 0 14px 28px rgba(79, 174, 46, 0.36);
+  letter-spacing: 0.2px;
+  box-shadow: 0 12px 26px rgba(79, 174, 46, 0.36);
   transition: transform 0.18s ease;
+}
+
+.li_fab .li_iconfont {
+  font-size: 17px;
+}
+
+.li_fab_text {
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* 呼吸光圈，让入口更容易被注意到 */
+.li_fab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(79, 174, 46, 0.32);
+  animation: li_fab_ring 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes li_fab_ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79, 174, 46, 0.3);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(79, 174, 46, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79, 174, 46, 0);
+  }
 }
 
 .li_fab:active {
@@ -3107,3 +3149,7 @@ main {
   line-height: 1.65;
   color: var(--li_muted);
 }
+
+
+
+

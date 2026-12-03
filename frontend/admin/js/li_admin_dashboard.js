@@ -14,6 +14,8 @@ const LI_DASH_AXIS_TEXT = '#6b7a89';
 const LI_DASH_AXIS_LABEL = '#33414f';
 const LI_DASH_SPLIT_LINE = '#eef2ee';
 const LI_DASH_BORDER_LINE = '#e5eae4';
+// 内容建设目标：文章 + 动作 + 计划合计条数，用于圆形仪表盘计算完成度
+const LI_DASH_CONTENT_GOAL = 30;
 
 // 已创建的图表实例，供 ResizeObserver 与 window resize 统一调用 resize
 const li_dash_charts = [];
@@ -133,7 +135,7 @@ function li_dash_stats_failed() {
 }
 
 /* ============================================================
- * 四、图表：分类分布 / 近 7 天趋势 / 动作部位
+ * 四、图表：分类分布 / 近 7 天趋势 / 动作部位 / 内容建设完成度
  * ============================================================ */
 
 // 横向柱状图：各分类文章数量
@@ -318,10 +320,62 @@ function li_dash_render_body(li_rows) {
   });
 }
 
+// 圆形仪表盘：三类内容合计相对建设目标的完成度
+function li_dash_render_gauge(li_data) {
+  const li_el = li_dash_q('li_chart_gauge');
+  if (!li_el) return;
+
+  const li_article = Number(li_data.li_article_count) || 0;
+  const li_exercise = Number(li_data.li_exercise_count) || 0;
+  const li_plan = Number(li_data.li_plan_count) || 0;
+  const li_total = li_article + li_exercise + li_plan;
+  const li_percent = Math.min(100, Math.round((li_total / LI_DASH_CONTENT_GOAL) * 100));
+
+  return li_dash_mount_chart(li_el, {
+    tooltip: {
+      formatter: () => `文章 ${li_article} 篇 · 动作 ${li_exercise} 个 · 计划 ${li_plan} 个<br/>合计 ${li_total} / 目标 ${LI_DASH_CONTENT_GOAL} 条`
+    },
+    series: [{
+      type: 'gauge',
+      startAngle: 220,
+      endAngle: -40,
+      radius: '94%',
+      center: ['50%', '60%'],
+      min: 0,
+      max: 100,
+      progress: {
+        show: true,
+        width: 16,
+        roundCap: true,
+        itemStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 1, 1, [
+            { offset: 0, color: LI_DASH_COLOR_LIGHT },
+            { offset: 1, color: LI_DASH_COLOR_DEEP }
+          ])
+        }
+      },
+      axisLine: { lineStyle: { width: 16, color: [[1, '#eef2ee']] } },
+      axisTick: { show: false },
+      splitLine: { show: false },
+      axisLabel: { show: false },
+      pointer: { show: false },
+      anchor: { show: false },
+      title: { offsetCenter: [0, '32%'], fontSize: 12, color: LI_DASH_AXIS_TEXT },
+      detail: {
+        offsetCenter: [0, '0%'],
+        fontSize: 30,
+        fontWeight: 800,
+        color: LI_DASH_COLOR_DEEP,
+        formatter: '{value}%'
+      },
+      data: [{ value: li_percent, name: '内容完整度' }]
+    }]
+  });
+}
+
 /* ============================================================
  * 五、统计概览加载
- * ============================================================ */
-async function li_dash_load_overview() {
+ * ============================================================ */async function li_dash_load_overview() {
   try {
     const li_data = await li_admin_request('/stat/overview');
     if (!li_data) throw new Error('统计数据为空');
@@ -331,6 +385,7 @@ async function li_dash_load_overview() {
     li_dash_render_category(li_data.li_category_stats);
     li_dash_render_trend(li_data.li_user_trend, li_data.li_llm_trend);
     li_dash_render_body(li_data.li_body_stats);
+    li_dash_render_gauge(li_data);
     li_dash_bind_resize();
   } catch (li_err) {
     console.error('[li_admin_dashboard] 统计概览加载失败', li_err);
@@ -338,6 +393,7 @@ async function li_dash_load_overview() {
     li_dash_chart_empty(li_dash_q('li_chart_category'), '数据加载失败');
     li_dash_chart_empty(li_dash_q('li_chart_trend'), '数据加载失败');
     li_dash_chart_empty(li_dash_q('li_admin_body_chart'), '数据加载失败');
+    li_dash_chart_empty(li_dash_q('li_chart_gauge'), '数据加载失败');
   }
 }
 

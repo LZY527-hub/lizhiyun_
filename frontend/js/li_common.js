@@ -155,16 +155,35 @@ function li_render_skeleton(li_container, li_count = 3) {
  */
 function li_get_category_image(li_category_id) {
   const li_image_map = {
-    1: 'images/li_article_strength.jpg',
+    1: 'images/li_article_beginner.jpg',
     2: 'images/li_article_strength.jpg',
     3: 'images/li_article_fatloss.jpg',
     4: 'images/li_article_stretch.jpg',
     5: 'images/li_article_nutrition.jpg',
-    6: 'images/li_article_stretch.jpg',
+    6: 'images/li_article_knee.jpg',
     7: 'images/li_article_fatloss.jpg',
-    8: 'images/li_plan_home.jpg'
+    8: 'images/li_article_women.jpg'
   };
   return li_image_map[li_category_id] || 'images/li_article_strength.jpg';
+}
+
+/**
+ * 按文章编号返回与内容匹配的封面图，未命中时退回分类图
+ */
+function li_get_article_image(li_id, li_category_id) {
+  const li_article_image_map = {
+    1: 'images/li_article_beginner.jpg',
+    2: 'images/li_article_strength.jpg',
+    3: 'images/li_article_protein.jpg',
+    4: 'images/li_article_stretch.jpg',
+    5: 'images/li_article_preworkout.jpg',
+    6: 'images/li_article_knee.jpg',
+    7: 'images/li_article_fatloss.jpg',
+    8: 'images/li_article_women.jpg',
+    9: 'images/li_article_squat.jpg',
+    10: 'images/li_article_postworkout.jpg'
+  };
+  return li_article_image_map[li_id] || li_get_category_image(li_category_id);
 }
 
 /* ============================================================
@@ -347,12 +366,63 @@ function li_init_reveal() {
 }
 
 /* ============================================================
+ * 六点五、全站 AI 答疑入口（页面没有抽屉时自动注入）
+ * ============================================================ */
+function li_build_ai_entry() {
+  if (document.getElementById('li_ai_fab') || document.getElementById('li_ai_drawer')) return;
+
+  const li_fab = document.createElement('button');
+  li_fab.type = 'button';
+  li_fab.className = 'li_fab';
+  li_fab.id = 'li_ai_fab';
+  li_fab.setAttribute('aria-label', '打开 FitQ&A 健身助手');
+  li_fab.innerHTML = '<i class="li_iconfont li_icon_feedback"></i><span class="li_fab_text">AI 答疑</span>';
+  document.body.appendChild(li_fab);
+
+  const li_drawer = document.createElement('div');
+  li_drawer.className = 'li_drawer';
+  li_drawer.id = 'li_ai_drawer';
+  li_drawer.setAttribute('role', 'dialog');
+  li_drawer.setAttribute('aria-modal', 'true');
+  li_drawer.setAttribute('aria-labelledby', 'li_ai_title');
+  li_drawer.innerHTML = `
+    <div class="li_drawer_head">
+      <h3 id="li_ai_title">FitQ&amp;A 健身助手</h3>
+      <button type="button" id="li_ai_close" aria-label="关闭助手">&times;</button>
+    </div>
+    <div class="li_drawer_body">
+      <p class="li_ai_intro" id="li_ai_intro">训练、营养、康复有疑问？直接问我，我会用三两句话说清结论和注意事项。</p>
+      <div class="li_chips" id="li_ai_suggest">
+        <button type="button" class="li_chip" data-ask="新手一周应该练几次？">训练频率</button>
+        <button type="button" class="li_chip" data-ask="增肌每天要吃多少蛋白质？">蛋白质摄入</button>
+        <button type="button" class="li_chip" data-ask="跑步后膝盖疼怎么办？">膝盖不适</button>
+      </div>
+      <div class="li_ai_answer" id="li_ai_answer">有问题可以直接问我，我会先给结论，再说明原因。</div>
+      <form class="li_ai_form" id="li_ai_form">
+        <input type="text" id="li_ai_input" placeholder="输入你的问题" maxlength="100" aria-label="输入你的问题">
+        <button class="li_btn li_btn_sm" type="submit">发送</button>
+      </form>
+    </div>`;
+  document.body.appendChild(li_drawer);
+
+  if (typeof li_ai_init === 'function') {
+    li_ai_init({ scene: 'general' });
+    return;
+  }
+  const li_script = document.createElement('script');
+  li_script.src = 'js/li_ai.js';
+  li_script.onload = () => li_ai_init({ scene: 'general' });
+  document.body.appendChild(li_script);
+}
+
+/* ============================================================
  * 七、页面壳初始化
  * ============================================================ */
 function li_init_shell() {
   li_build_tabbar();
   li_set_active_tabbar();
   li_init_nav();
+  li_build_ai_entry();
   li_init_back_top(document.querySelector('.li_header'));
   li_init_reveal();
 

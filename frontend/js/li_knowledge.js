@@ -133,7 +133,7 @@ function li_article_html(li_item) {
   return `
     <a class="li_article_card" href="knowledge-detail.html?id=${li_item.li_id}">
       <div class="li_card_cover">
-        <img src="${li_get_category_image(li_item.li_category_id)}" alt="${li_escape_html(li_item.li_title)}">
+        <img src="${li_get_article_image(li_item.li_id, li_item.li_category_id)}" alt="${li_escape_html(li_item.li_title)}">
       </div>
       <div class="li_card_body">
         <span class="li_tag">${li_escape_html(li_item.li_category_name || '科普')}</span>

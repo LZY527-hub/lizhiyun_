@@ -231,7 +231,7 @@ async function li_load_hot_articles() {
       .map((li_item) => `
         <a class="li_article_card" href="knowledge-detail.html?id=${li_item.li_id}">
           <div class="li_card_cover">
-            <img src="${li_get_category_image(li_item.li_category_id)}" alt="${li_escape_html(li_item.li_title)}">
+            <img src="${li_get_article_image(li_item.li_id, li_item.li_category_id)}" alt="${li_escape_html(li_item.li_title)}">
           </div>
           <div class="li_card_body">
             <span class="li_tag">${li_escape_html(li_item.li_category_name || '科普')}</span>
@@ -248,7 +248,7 @@ async function li_load_hot_articles() {
     // 用热门文章补充轮播内容
     li_carousel_append(li_data.li_list.slice(0, 2).map((li_item) => ({
       li_href: `knowledge-detail.html?id=${li_item.li_id}`,
-      li_image: li_get_category_image(li_item.li_category_id),
+      li_image: li_get_article_image(li_item.li_id, li_item.li_category_id),
       li_title: li_item.li_title,
       li_desc: li_item.li_summary || '热门科普文章'
     })));
