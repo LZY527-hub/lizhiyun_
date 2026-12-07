@@ -131,6 +131,198 @@
     .li_home_msg_desc {
       margin-bottom: 16px;
     }
+
+    @media (min-width: 720px) {
+      .li_quick_grid {
+        gap: 16px;
+      }
+
+      .li_quick_item {
+        padding: 20px 12px;
+      }
+
+      .li_quick_label {
+        font-size: 14px;
+      }
+
+      .li_home_cat_grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .li_home_cat {
+        padding: 18px 20px 18px 24px;
+      }
+
+      .li_home_cat strong {
+        font-size: 16px;
+      }
+
+      .li_home_cat small {
+        font-size: 12.5px;
+      }
+    }
+
+    /* ---------- 对齐 Figma 概念稿：首屏海报 ---------- */
+    .li_home_hero .li_hero_inner {
+      padding: 24px 0 28px;
+      gap: 0;
+    }
+
+    .li_home_hero .li_hero_badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 6px 12px;
+      margin-bottom: 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(168, 240, 74, 0.38);
+      background: rgba(168, 240, 74, 0.12);
+      color: #d9ffa6;
+      font-size: 11.5px;
+      letter-spacing: 1px;
+    }
+
+    .li_home_hero .li_hero_badge .li_iconfont {
+      font-size: 12px;
+      color: var(--li_accent);
+    }
+
+    .li_home_hero h1 {
+      font-size: 33px;
+      line-height: 1.22;
+      letter-spacing: -0.8px;
+    }
+
+    .li_home_hero .li_hero_desc {
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.7;
+    }
+
+    .li_home_hero .li_hero_search {
+      margin-top: 20px;
+    }
+
+    .li_home_hero .li_hero_actions {
+      margin-top: 14px;
+    }
+
+    .li_home_hero .li_hero_actions .li_btn {
+      min-width: 0;
+      border-radius: 999px;
+    }
+
+    .li_home_hero .li_hero_actions .li_btn:not(.li_btn_ghost) {
+      padding: 0 26px;
+    }
+
+    .li_home_hero .li_hero_actions .li_btn_ghost {
+      padding: 0 22px;
+    }
+
+    /* 给数据条留出下沿空间，避免被浮层压住文字 */
+    .li_home_hero .li_hero_stats {
+      padding-bottom: 20px;
+    }
+
+    /* 快捷入口：白色浮层压在首屏下沿 */
+    .li_quick_section {
+      position: relative;
+      z-index: 2;
+      padding-top: 0;
+    }
+
+    .li_quick_sheet {
+      margin-top: -16px;
+      padding: 14px;
+      border-radius: 22px;
+      border: 1px solid var(--li_line);
+      background: #ffffff;
+      box-shadow: 0 18px 40px rgba(13, 21, 18, 0.12);
+    }
+
+    .li_quick_sheet .li_quick_item {
+      border: none;
+      background: var(--li_soft);
+      box-shadow: none;
+    }
+
+    .li_quick_sheet .li_quick_item:active {
+      background: #eef7e6;
+    }
+
+    /* 精选内容：整宽大图卡 + 底部渐变标题 */
+    .li_featured .li_carousel_item {
+      flex: 0 0 100%;
+      min-height: 200px;
+    }
+
+    .li_featured .li_carousel_item img {
+      min-height: 200px;
+    }
+
+    .li_featured .li_carousel_caption {
+      padding: 46px 18px 16px;
+    }
+
+    .li_featured .li_carousel_caption::before {
+      content: "";
+      display: block;
+      width: 26px;
+      height: 3px;
+      margin-bottom: 10px;
+      border-radius: 3px;
+      background: var(--li_accent);
+    }
+
+    .li_featured .li_carousel_caption h3 {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .li_featured .li_carousel_caption p {
+      font-size: 12.5px;
+    }
+
+    @media (min-width: 720px) {
+      .li_home_hero .li_hero_inner {
+        padding: 40px 0 34px;
+      }
+
+      .li_home_hero h1 {
+        font-size: 46px;
+      }
+
+      .li_home_hero .li_hero_desc {
+        font-size: 15.5px;
+      }
+
+      .li_home_hero .li_hero_stats {
+        padding-bottom: 28px;
+      }
+
+      .li_quick_sheet {
+        margin-top: -26px;
+        padding: 20px;
+      }
+
+      .li_featured .li_carousel_item,
+      .li_featured .li_carousel_item img {
+        min-height: 260px;
+      }
+
+      .li_featured .li_carousel_caption h3 {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .li_quick_sheet .li_quick_label {
+        font-size: 11px;
+      }
+    }
   </style>
 </head>
 <body class="li_page" data-li-tab="home">
@@ -157,27 +349,16 @@
       <canvas class="li_hero_canvas" id="li_hero_canvas" aria-hidden="true"></canvas>
       <div class="li_wrap">
         <div class="li_hero_inner">
-          <span class="li_eyebrow">科学训练 · 长期主义</span>
-          <h1>把健身这件事<br><em>讲清楚</em>，练明白</h1>
-          <p class="li_hero_desc">不贩卖焦虑，也不承诺速成。用可验证的运动科学，帮你建立正确的动作模式、训练节奏与饮食观念。</p>
+          <span class="li_hero_badge"><i class="li_iconfont li_icon_info"></i>科学训练 · 长期主义</span>
+          <h1>健身这件事，<br><em>科学练</em>才有效</h1>
+          <p class="li_hero_desc">不贩卖焦虑，也不承诺速成。用可验证的运动科学，把训练、动作和饮食讲清楚。</p>
           <form class="li_search li_hero_search" id="li_hero_search" role="search">
             <input type="search" id="li_hero_keyword" placeholder="搜索动作或文章，如“深蹲”" aria-label="搜索动作或文章">
             <button type="submit"><i class="li_iconfont li_icon_search"></i> 搜索</button>
           </form>
           <div class="li_hero_actions">
-            <a class="li_btn" href="knowledge.html">开始阅读 <i class="li_iconfont li_icon_arrow_right"></i></a>
-            <a class="li_btn li_btn_ghost" href="exercises.html">浏览动作</a>
-          </div>
-          <div class="li_hero_badges">
-            <span><i class="li_iconfont li_icon_info"></i>基于运动科学共识</span>
-            <span><i class="li_iconfont li_icon_clock"></i>内容持续更新</span>
-            <span><i class="li_iconfont li_icon_user"></i>面向普通训练者</span>
-          </div>
-          <div class="li_hero_ticker" aria-hidden="true">
-            <div class="li_hero_ticker_track">
-              <span>力量训练 <i>·</i> 减脂塑形 <i>·</i> 拉伸放松 <i>·</i> 运动营养 <i>·</i> 运动康复 <i>·</i> 女性健身 <i>·</i></span>
-              <span>力量训练 <i>·</i> 减脂塑形 <i>·</i> 拉伸放松 <i>·</i> 运动营养 <i>·</i> 运动康复 <i>·</i> 女性健身 <i>·</i></span>
-            </div>
+            <a class="li_btn" href="knowledge.html">开始学习 <i class="li_iconfont li_icon_arrow_right"></i></a>
+            <a class="li_btn li_btn_ghost" href="exercises.html">浏览动作库</a>
           </div>
         </div>
       </div>
@@ -189,43 +370,42 @@
       </div>
     </section>
 
-    <!-- 轮播推荐 -->
-    <section class="li_section">
+    <!-- 快捷入口：白色浮层卡片，压在首屏下沿 -->
+    <section class="li_section li_quick_section">
+      <div class="li_wrap">
+        <div class="li_quick_sheet">
+          <div class="li_quick_grid">
+            <a class="li_quick_item" href="knowledge.html">
+              <span class="li_quick_icon"><i class="li_iconfont li_icon_info"></i></span>
+              <span class="li_quick_label">知识库</span>
+            </a>
+            <a class="li_quick_item" href="exercises.html">
+              <span class="li_quick_icon"><i class="li_iconfont li_icon_bookmark"></i></span>
+              <span class="li_quick_label">动作库</span>
+            </a>
+            <a class="li_quick_item" href="plans.html">
+              <span class="li_quick_icon"><i class="li_iconfont li_icon_clock"></i></span>
+              <span class="li_quick_label">训练计划</span>
+            </a>
+            <a class="li_quick_item" href="tools.html">
+              <span class="li_quick_icon"><i class="li_iconfont li_icon_more"></i></span>
+              <span class="li_quick_label">工具库</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精选训练内容：整宽大图卡 -->
+    <section class="li_section li_featured">
       <div class="li_wrap">
         <div class="li_section_head">
-          <h2 class="li_section_title"><small>Editor's Picks</small>今日推荐</h2>
+          <h2 class="li_section_title"><small>Featured Content</small>精选训练内容</h2>
           <a class="li_link_more" href="knowledge.html">更多内容</a>
         </div>
         <div class="li_carousel" id="li_carousel">
           <div class="li_carousel_track" id="li_carousel_track"></div>
           <div class="li_carousel_dots" id="li_carousel_dots" aria-label="推荐内容指示点"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 快捷入口 -->
-    <section class="li_section li_section_soft">
-      <div class="li_wrap">
-        <div class="li_section_head">
-          <h2 class="li_section_title"><small>Quick Access</small>快速开始</h2>
-        </div>
-        <div class="li_quick_grid">
-          <a class="li_quick_item" href="knowledge.html">
-            <span class="li_quick_icon"><i class="li_iconfont li_icon_info"></i></span>
-            <span class="li_quick_label">科普</span>
-          </a>
-          <a class="li_quick_item" href="exercises.html">
-            <span class="li_quick_icon"><i class="li_iconfont li_icon_bookmark"></i></span>
-            <span class="li_quick_label">动作库</span>
-          </a>
-          <a class="li_quick_item" href="plans.html">
-            <span class="li_quick_icon"><i class="li_iconfont li_icon_clock"></i></span>
-            <span class="li_quick_label">训练计划</span>
-          </a>
-          <a class="li_quick_item" href="tools.html">
-            <span class="li_quick_icon"><i class="li_iconfont li_icon_more"></i></span>
-            <span class="li_quick_label">训练工具</span>
-          </a>
         </div>
       </div>
     </section>
